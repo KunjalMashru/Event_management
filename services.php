@@ -17,7 +17,7 @@
 }
 
 body{
-    background:#f8f9fa;
+    background:#f4f6f9;
     color:#333;
 }
 
@@ -28,14 +28,14 @@ body{
 }
 
 .logo{
-    width:220px;
+    width:200px;
     display:block;
     margin:0 auto;
 }
 
 /* NAVBAR */
 nav{
-    background:skyblue;
+    background:#4da6ff;
     position:sticky;
     top:0;
     z-index:1000;
@@ -49,7 +49,6 @@ nav ul{
 }
 
 nav ul li a{
-    display:block;
     padding:15px 20px;
     color:white;
     text-decoration:none;
@@ -57,49 +56,93 @@ nav ul li a{
 }
 
 nav ul li a:hover{
-    background:black;
+    background:#003366;
 }
 
-/* SERVICE SECTIONS */
-.container{
-    max-width:1100px;
-    margin:50px auto;
+/* SERVICES SECTION */
+.services-section{
+    max-width:1200px;
+    margin:60px auto;
     padding:20px;
-    display:flex;
-    flex-direction:column;
-    gap:60px;
+    text-align:center;
 }
 
-.service{
-    display:flex;
-    align-items:center;
+.services-section h1{
+    margin-bottom:40px;
+    font-weight:600;
+}
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
     gap:30px;
-    flex-wrap:wrap;
 }
 
-.service:nth-child(even){
-    flex-direction:row-reverse;
+.service-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+    cursor:pointer;
 }
 
-.service img{
+.service-card:hover{
+    transform:translateY(-10px);
+}
+
+.service-card img{
     width:100%;
-    max-width:450px;
-    border-radius:12px;
+    height:220px;
     object-fit:cover;
+    transition:0.3s;
 }
 
-.service p{
-    flex:1;
-    line-height:1.7;
-    font-size:15px;
+.service-card h3{
+    margin:15px 0 10px;
+}
+
+.service-card p{
+    padding:0 15px 20px;
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* IMAGE POPUP */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.popup img{
+    max-width:80%;
+    max-height:80%;
+    border-radius:10px;
+}
+
+.popup span{
+    position:absolute;
+    top:30px;
+    right:40px;
+    font-size:35px;
+    color:white;
+    cursor:pointer;
 }
 
 /* FOOTER */
 footer{
-    background:steelblue;
+    background:#003366;
     color:white;
     padding:40px 20px;
-    margin-top:50px;
+    margin-top:60px;
 }
 
 .footer-container{
@@ -122,7 +165,6 @@ footer{
 
 .footer-box i{
     margin-right:10px;
-    font-size:18px;
 }
 </style>
 </head>
@@ -131,8 +173,7 @@ footer{
 
 <div class="header">
     <img src="logo.jpg" class="logo">
-    <h3>Want to plan an Elegant Occasion?</h3>
-    <h4>Let’s meet Paradise Planners</h4>
+    <h3>Creating Moments That Last Forever</h3>
 </div>
 
 <nav>
@@ -146,33 +187,48 @@ footer{
 </ul>
 </nav>
 
-<div class="container">
+<section class="services-section">
+<h1>Our Premium Services</h1>
 
-<div class="service">
+<div class="services-grid">
+
+<div class="service-card" onclick="openPopup(this)">
 <img src="IMG-20240727-WA0083.jpg">
-<p>A wonderful event is a gathering filled with joy, connection, and memorable moments. We create vibrant décor, delightful catering, engaging entertainment, and flawless coordination to ensure your celebration becomes unforgettable.</p>
+<h3>Luxury Weddings</h3>
+<p>Elegant décor, flawless coordination, and unforgettable celebrations tailored to your love story.</p>
 </div>
 
-<div class="service">
+<div class="service-card" onclick="openPopup(this)">
 <img src="IMG-20241128-WA0015.jpg">
-<p>Destination weddings blend love and breathtaking locations. Whether beachside, mountains, or luxury venues, we manage décor, guest coordination, catering, and entertainment to make your wedding a dream come true.</p>
+<h3>Destination Events</h3>
+<p>Beach, mountain, or palace — we design breathtaking experiences at dream locations.</p>
 </div>
 
-<div class="service">
+<div class="service-card" onclick="openPopup(this)">
 <img src="IMG-20240727-WA0125.jpg">
-<p>Religious events require devotion and discipline. We organize sacred décor, rituals, seating, catering, and guest management with complete respect and professionalism.</p>
+<h3>Religious Ceremonies</h3>
+<p>Organized with devotion and perfection, respecting every sacred tradition.</p>
 </div>
 
-<div class="service">
+<div class="service-card" onclick="openPopup(this)">
 <img src="IMG-20241128-WA0012.jpg">
-<p>Baby showers are joyful and heartwarming celebrations. From themed décor to games and customized setups, we ensure every detail makes the parents-to-be feel special.</p>
+<h3>Baby Showers</h3>
+<p>Soft themes, joyful décor, and heartwarming celebrations for your special blessing.</p>
 </div>
 
-<div class="service">
+<div class="service-card" onclick="openPopup(this)">
 <img src="IMG-20240727-WA0121.jpg">
-<p>Farewell and fresher parties celebrate transitions and new beginnings. We create energetic atmospheres with lighting, sound, themes, and entertainment that leave lasting memories.</p>
+<h3>College & Corporate Events</h3>
+<p>Energetic, vibrant, and professionally managed parties and formal gatherings.</p>
 </div>
 
+</div>
+</section>
+
+<!-- IMAGE POPUP -->
+<div class="popup" id="popup">
+<span onclick="closePopup()">&times;</span>
+<img id="popup-img">
 </div>
 
 <footer>
@@ -195,6 +251,18 @@ footer{
 
 </div>
 </footer>
+
+<script>
+function openPopup(card){
+    let imgSrc = card.querySelector("img").src;
+    document.getElementById("popup-img").src = imgSrc;
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+</script>
 
 </body>
 </html>
