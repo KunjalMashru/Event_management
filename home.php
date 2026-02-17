@@ -147,7 +147,7 @@ nav ul li a:hover{
 
 /* FOOTER */
 footer{
-    background:steelblue;
+    background:#003366;
     color:white;
     padding:40px 20px;
 }
