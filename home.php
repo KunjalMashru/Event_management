@@ -6,7 +6,15 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+<div class="header">
+    <div class="logo-container">
+        <img src="logo.jpg" class="logo">
+        <div class="brand-text">
+            <h3>Want to plan an Elegant Occasion?</h3>
+            <h4>Let’s meet Paradise Planners</h4>
+        </div>
+    </div>
+</div>
 <style>
 *{
     margin:0;
@@ -18,6 +26,23 @@
 body{
     background:#f8f9fa;
     color:#333;
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    width:150px;
+    height:auto;
+}
+
+.brand-text{
+    text-align:left;
 }
 
 /* NAVBAR */
