@@ -25,7 +25,7 @@
     
     <style>
             
-            ul {
+            /* ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
@@ -59,8 +59,39 @@ img {vertical-align: middle;}
   max-width: 1000px;
   position: relative;
   margin: auto;
+} */
+
+nav{
+    background:skyblue;
+    position:sticky;
+    top:0;
+    z-index:1000;
 }
 
+nav ul{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    flex-wrap:wrap;
+}
+
+nav ul li a{
+    display:block;
+    padding:15px 20px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    background:#003366;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:30px 20px;
+}
 
 *{
     margin:0;
@@ -145,7 +176,7 @@ body{
 </head>
 <body>
               <ul>
-              <li><a href="nevigation.php">Home</a></li>
+              <li><a href="home.php">Home</a></li>
               <li><a href="services.php">Services</a></li>
                 <li><a href="expertness.php">Expertness</a></li>
                 <li><a href="pricing.php">Pricing</a></li>
