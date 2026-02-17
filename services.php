@@ -49,7 +49,7 @@ nav ul{
 }
 
 nav ul li a{
-    padding:15px 20px;
+    padding:30px 40px;
     color:white;
     text-decoration:none;
     transition:0.3s;
