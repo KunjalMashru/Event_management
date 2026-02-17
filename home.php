@@ -45,7 +45,6 @@ body{
     text-align:left;
 }
 
-/* NAVBAR */
 nav{
     background:skyblue;
     position:sticky;
@@ -183,14 +182,6 @@ footer h2{
 </head>
 
 <body>
-
-<!-- HEADER -->
-<div class="header">
-    <img src="logo.jpg">
-    <h3>Want to plan an Elegant Occasion?</h3>
-    <h4>Let’s meet Paradise Planners</h4>
-</div>
-
 <!-- NAVBAR -->
 <nav>
 <ul>
