@@ -224,8 +224,8 @@ footer{
 
 <div class="service-card" onclick="openPopup(this)">
 <img src="IMG-20240727-WA0092.jpg">
-<h3>College & Corporate Events</h3>
-<p>Energetic, vibrant, and professionally managed parties and formal gatherings.</p>
+<h3>Elegant Engagements</h3>
+<p>Charming and romantic setups for your special moments of love and commitment.</p>
 </div>
 </div>
 </section>
