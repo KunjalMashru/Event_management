@@ -7,7 +7,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<div class="header">
+<!-- <div class="header"> -->
     <div class="logo-container">
         <img src="logo.jpg" class="logo">
         <div class="brand-text">
@@ -27,6 +27,14 @@ body{
     background:#f4f6f9;
     color:#333;
 }
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
 body{
     background:#f8f9fa;
     color:#333;

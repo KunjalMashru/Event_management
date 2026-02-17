@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event Booking Form</title>
-    <div class="header">
-   <div class="header">
+    <!-- <div class="header">
+   <div class="header"> -->
     <div class="logo-container">
         <img src="logo.jpg" class="logo">
         <div class="brand-text">
@@ -13,7 +13,7 @@
             <h4>Let’s meet Paradise Planners</h4>
         </div>
     </div>
-    </div>
+    <!-- </div> --> -->
     <style>
         body { font-family: Arial, sans-serif; }
         .container { width: 50%; margin: 0 auto; }
@@ -59,6 +59,14 @@ img {vertical-align: middle;}
   max-width: 1000px;
   position: relative;
   margin: auto;
+}
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
 }
 
 body{
@@ -136,8 +144,6 @@ body{
     </style>
 </head>
 <body>
-            <h3 style="text-align: center;">Want to plan a Elegant occasion?</h3>
-            <h4 style="text-align: center;">Let's meet Pradise Planners</h4>
               <ul>
               <li><a href="nevigation.php">Home</a></li>
               <li><a href="services.php">Services</a></li>
