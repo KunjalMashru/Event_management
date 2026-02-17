@@ -68,7 +68,7 @@ nav ul li a{
 }
 
 nav ul li a:hover{
-    background:black;
+    background:#003366;
 }
 
 /* HEADER */

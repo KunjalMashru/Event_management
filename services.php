@@ -35,7 +35,7 @@ body{
 
 /* NAVBAR */
 nav{
-    background:#4da6ff;
+    background:skyblue;
     position:sticky;
     top:0;
     z-index:1000;
@@ -49,7 +49,8 @@ nav ul{
 }
 
 nav ul li a{
-    padding:30px 40px;
+    display:block; 
+    padding:15px 20px;
     color:white;
     text-decoration:none;
     transition:0.3s;
