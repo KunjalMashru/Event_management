@@ -27,6 +27,10 @@ body{
     background:#f4f6f9;
     color:#333;
 }
+body{
+    background:#f8f9fa;
+    color:#333;
+}
 
 .logo-container{
     display:flex;
@@ -44,7 +48,6 @@ body{
 .brand-text{
     text-align:left;
 }
-
 /* HEADER */
 .header{
     text-align:center;
@@ -201,7 +204,7 @@ footer{
 <li><a href="services.php">Services</a></li>
 <li><a href="expertness.php">Expertness</a></li>
 <li><a href="pricing.php">Pricing</a></li>
-<li><a href="info.php">Let's Talk</a></li>
+<li><a href="form.php">Let's Talk</a></li>
 <li><a href="moreaboutus.php">More About Us</a></li>
 </ul>
 </nav>

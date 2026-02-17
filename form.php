@@ -25,23 +25,6 @@
     
     <style>
             
-.logo-container{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:20px;
-    flex-wrap:wrap;
-}
-
-.logo{
-    width:150px;
-    height:auto;
-}
-
-.brand-text{
-    text-align:left;
-}
-
             ul {
   list-style-type: none;
   margin: 0;
@@ -76,6 +59,28 @@ img {vertical-align: middle;}
   max-width: 1000px;
   position: relative;
   margin: auto;
+}
+
+body{
+    background:#f8f9fa;
+    color:#333;
+}
+
+.logo-container{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    width:150px;
+    height:auto;
+}
+
+.brand-text{
+    text-align:left;
 }
 
 /* Caption text */
@@ -138,7 +143,7 @@ img {vertical-align: middle;}
               <li><a href="services.php">Services</a></li>
                 <li><a href="expertness.php">Expertness</a></li>
                 <li><a href="pricing.php">Pricing</a></li>
-                <li><a class="active" href="info.php">Let's Talk</a></li>
+                <li><a class="active" href="form.php">Let's Talk</a></li>
                 <li><a href="moreaboutus.php">More about us</a></li>
               </ul>
 </br>
