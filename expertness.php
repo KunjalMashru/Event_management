@@ -255,10 +255,9 @@ footer{
 <h3>Mehendi Ceremony</h3>
 </div>
 
-<figure>
+<div class="gallery-card" onclick="openPopup(this)">
 <img src="IMG-20241128-WA0009.jpg">
-<figcaption>Friends Get-Together</figcaption>
-</figure>
+<h3>Friends Get-Together</h3>
 </div>
 </section>
 
