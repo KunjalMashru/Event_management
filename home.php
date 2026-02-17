@@ -37,7 +37,7 @@ body{
 }
 
 .logo{
-    width:150px;
+    width:120px;
     height:auto;
 }
 
