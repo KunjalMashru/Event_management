@@ -25,6 +25,23 @@
     
     <style>
             
+.logo-container{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    width:150px;
+    height:auto;
+}
+
+.brand-text{
+    text-align:left;
+}
+
             ul {
   list-style-type: none;
   margin: 0;

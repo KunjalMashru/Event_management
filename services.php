@@ -28,6 +28,23 @@ body{
     color:#333;
 }
 
+.logo-container{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    width:150px;
+    height:auto;
+}
+
+.brand-text{
+    text-align:left;
+}
+
 /* HEADER */
 .header{
     text-align:center;
@@ -178,7 +195,6 @@ footer{
 </head>
 
 <body>
-
 <nav>
 <ul>
 <li><a href="home.php">Home</a></li>
