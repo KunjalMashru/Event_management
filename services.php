@@ -7,7 +7,14 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
+<div class="header">
+    <div class="logo-container">
+        <img src="logo.jpg" class="logo">
+        <div class="brand-text">
+            <h3>Want to plan an Elegant Occasion?</h3>
+            <h4>Let’s meet Paradise Planners</h4>
+        </div>
+    </div>
 <style>
 *{
     margin:0;
@@ -171,11 +178,6 @@ footer{
 </head>
 
 <body>
-
-<div class="header">
-    <img src="logo.jpg" class="logo">
-    <h3>Creating Moments That Last Forever</h3>
-</div>
 
 <nav>
 <ul>

@@ -5,12 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Event Booking Form</title>
     <div class="header">
+   <div class="header">
     <div class="logo-container">
         <img src="logo.jpg" class="logo">
         <div class="brand-text">
             <h3>Want to plan an Elegant Occasion?</h3>
             <h4>Let’s meet Paradise Planners</h4>
         </div>
+    </div>
     </div>
     <style>
         body { font-family: Arial, sans-serif; }
