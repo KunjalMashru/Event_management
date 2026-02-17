@@ -7,27 +7,8 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<!-- <div class="header"> -->
-    <div class="logo-container">
-        <img src="logo.jpg" class="logo">
-        <div class="brand-text">
-            <h3>Want to plan an Elegant Occasion?</h3>
-            <h4>Let’s meet Paradise Planners</h4>
-        </div>
-    </div>
+
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins', sans-serif;
-}
-
-body{
-    background:#f4f6f9;
-    color:#333;
-}
-
 *{
     margin:0;
     padding:0;
@@ -38,6 +19,12 @@ body{
 body{
     background:#f8f9fa;
     color:#333;
+}
+
+/* HEADER (SAME AS HOME) */
+.header{
+    text-align:center;
+    padding:30px 20px;
 }
 
 .logo-container{
@@ -56,15 +43,7 @@ body{
 .brand-text{
     text-align:left;
 }
-/* HEADER */
-.header{
-    text-align:center;
-    padding:30px 20px;
-}
-.header img{
-    width: 250px;
-    height:auto;
-}
+
 .header h3{
     margin-top:15px;
     font-weight:500;
@@ -90,7 +69,7 @@ nav ul{
 }
 
 nav ul li a{
-    display:block; 
+    display:block;
     padding:15px 20px;
     color:white;
     text-decoration:none;
@@ -212,6 +191,19 @@ footer{
 </head>
 
 <body>
+
+<!-- HEADER (CORRECT POSITION NOW) -->
+<div class="header">
+    <div class="logo-container">
+        <img src="logo.jpg" class="logo">
+        <div class="brand-text">
+            <h3>Want to plan an Elegant Occasion?</h3>
+            <h4>Let’s meet Paradise Planners</h4>
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
 <nav>
 <ul>
 <li><a href="home.php">Home</a></li>
@@ -223,6 +215,7 @@ footer{
 </ul>
 </nav>
 
+<!-- SERVICES -->
 <section class="services-section">
 <h1>Our Premium Services</h1>
 
@@ -263,6 +256,7 @@ footer{
 <h3>Elegant Engagements</h3>
 <p>Charming and romantic setups for your special moments of love and commitment.</p>
 </div>
+
 </div>
 </section>
 
@@ -272,6 +266,7 @@ footer{
 <img id="popup-img">
 </div>
 
+<!-- FOOTER -->
 <footer>
 <div class="footer-container">
 
