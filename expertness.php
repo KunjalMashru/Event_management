@@ -255,6 +255,10 @@ footer{
 <h3>Mehendi Ceremony</h3>
 </div>
 
+<figure>
+<img src="IMG-20241128-WA0009.jpg">
+<figcaption>Friends Get-Together</figcaption>
+</figure>
 </div>
 </section>
 
