@@ -61,11 +61,18 @@ body{
     text-align:center;
     padding:30px 20px;
 }
+.header img{
+    width:250px;
+    height:auto;
+}
 
-.logo{
-    width:200px;
-    display:block;
-    margin:0 auto;
+.header h3{
+    margin-top:15px;
+    font-weight:500;
+}
+
+.header h4{
+    color:gray;
 }
 
 /* NAVBAR */
