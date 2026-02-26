@@ -206,6 +206,16 @@ button:hover{
 
 <button type="submit">Submit Booking</button>
 
+<div style="text-align:center; margin-top:15px;">
+    <p style="font-size:14px;">
+        Already Registered?
+        <a href="verify_booking.php" 
+           style="color:#003366; font-weight:600; text-decoration:none;">
+           Click here to track your booking
+        </a>
+    </p>
+</div>
+
 </form>
 </div>
 
