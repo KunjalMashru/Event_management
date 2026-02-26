@@ -44,7 +44,8 @@
     <form action="check_booking.php" method="POST">
         <input type="text" name="event_id" placeholder="Enter Event ID" required>
         <input type="text" name="otp" placeholder="Enter OTP" required>
-        <button type="submit">Already Registered?</button>
+        <button type="gotp">Generate OTP</button>
+        <button type="submit">Submit</button>
     </form>
 </div>
 
