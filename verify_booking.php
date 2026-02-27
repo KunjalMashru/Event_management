@@ -171,7 +171,7 @@ button:hover{
 <input type="text" id="upi" placeholder="Enter UPI ID">
 <button id="payBtn">Make Payment</button>
 <div class="success" id="paymentMsg"></div>
-<button id="anotherEventBtn" onclick="window.location.href='form.php'>Book Another Event</button>
+<button id="anotherEventBtn" onclick="window.location.href='form.php'">Book Another Event</button>
 </div>
 
 </div>
