@@ -202,7 +202,7 @@ footer h2{
 </div>
 
 <div class="mySlides">
-<img src="IMG-20240727-WA0088.jpg">
+<img src="IMG-20240727-WA0093.jpg">
 </div>
 
 <div class="mySlides">
