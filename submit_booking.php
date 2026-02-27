@@ -125,20 +125,18 @@ button:hover{
 
 <?php
 $event_id = rand(100000, 999999); 
-echo $event_id;
 ?>
 
+
+<div class="container">
+
+<h2>Booking Details</h2>
 <div class="event-id-box">
     🎉 Your Booking Event ID is: <br>
     <span>
         <?php echo $event_id; ?></span>
     <br><small>Please save this ID to track your booking.</small>
 </div>
-
-<div class="container">
-
-<h2>Booking Details</h2>
-
 <div class="details">
 <p><strong>Name:</strong> <?php echo $name; ?></p>
 <p><strong>Email:</strong> <?php echo $email; ?></p>
