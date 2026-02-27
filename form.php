@@ -8,6 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
 <style>
 *{
     margin:0;
@@ -128,12 +131,18 @@ button{
 button:hover{
     background:#001f3f;
 }
+
+/* Error Style */
+.error{
+    color:red;
+    font-size:13px;
+    margin-top:4px;
+}
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
 <div class="header">
     <div class="logo-container">
         <img src="logo.jpg" class="logo">
@@ -144,7 +153,6 @@ button:hover{
     </div>
 </div>
 
-<!-- NAVBAR -->
 <nav>
 <ul>
 <li><a href="home.php">Home</a></li>
@@ -156,23 +164,26 @@ button:hover{
 </ul>
 </nav>
 
-<!-- FORM -->
 <div class="form-section">
 <h2>Event Booking Form</h2>
 
-<form action="submit_booking.php" method="POST">
+<form id="bookingForm" action="submit_booking.php" method="POST">
 
 <label>Full Name:</label>
-<input type="text" name="name" required>
+<input type="text" id="name" name="name">
+<div class="error" id="nameError"></div>
 
 <label>Email:</label>
-<input type="email" name="email" required>
+<input type="text" id="email" name="email">
+<div class="error" id="emailError"></div>
 
 <label>Phone Number:</label>
-<input type="tel" name="phone" required>
+<input type="text" id="phone" name="phone">
+<div class="error" id="phoneError"></div>
 
 <label>Event Type:</label>
-<select name="event" required>
+<select id="event" name="event">
+<option value="">Select Event</option>
 <option value="Wedding">Wedding</option>
 <option value="Destination-Wedding">Destination Wedding</option>
 <option value="FormalParty">Formal Party</option>
@@ -184,22 +195,28 @@ button:hover{
 <option value="Concert">Concert</option>
 <option value="Other">Other</option>
 </select>
+<div class="error" id="eventError"></div>
 
 <label>Type of Event:</label>
-<select name="event_type" required>
+<select id="event_type" name="event_type">
+<option value="">Select Type</option>
 <option value="Budget-Friendly">Budget-Friendly Event</option>
 <option value="BigBudget">Big-Budget Event</option>
 <option value="ExtraOrdinary">ExtraOrdinary Event</option>
 </select>
+<div class="error" id="eventTypeError"></div>
 
 <label>From Date:</label>
-<input type="date" name="from_date" required>
+<input type="date" id="from_date" name="from_date">
+<div class="error" id="fromDateError"></div>
 
 <label>To Date:</label>
-<input type="date" name="to_date" required>
+<input type="date" id="to_date" name="to_date">
+<div class="error" id="toDateError"></div>
 
 <label>Number of Guests:</label>
-<input type="text" name="guest" required>
+<input type="text" id="guest" name="guest">
+<div class="error" id="guestError"></div>
 
 <label>Additional Message:</label>
 <textarea name="message" rows="4"></textarea>
@@ -209,8 +226,7 @@ button:hover{
 <div style="text-align:center; margin-top:15px;">
     <p style="font-size:14px;">
         Already Registered?
-        <a href="verify_booking.php" 
-           style="color:#003366; font-weight:600; text-decoration:none;">
+        <a href="verify_booking.php" style="color:#003366; font-weight:600; text-decoration:none;">
            Click here to track your booking
         </a>
     </p>
@@ -218,6 +234,95 @@ button:hover{
 
 </form>
 </div>
+
+<script>
+$(document).ready(function(){
+
+$("#bookingForm").submit(function(e){
+
+let valid = true;
+$(".error").text("");
+
+let name = $("#name").val().trim();
+let email = $("#email").val().trim();
+let phone = $("#phone").val().trim();
+let event = $("#event").val();
+let event_type = $("#event_type").val();
+let from_date = $("#from_date").val();
+let to_date = $("#to_date").val();
+let guest = $("#guest").val().trim();
+
+/* Name */
+if(name === ""){
+    $("#nameError").text("Full Name is required");
+    valid = false;
+}
+
+/* Email */
+let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if(email === ""){
+    $("#emailError").text("Email is required");
+    valid = false;
+}
+else if(!emailPattern.test(email)){
+    $("#emailError").text("Enter valid email address");
+    valid = false;
+}
+
+/* Phone */
+if(phone === ""){
+    $("#phoneError").text("Phone number is required");
+    valid = false;
+}
+else if(!/^[0-9]{10}$/.test(phone)){
+    $("#phoneError").text("Enter valid 10 digit phone number");
+    valid = false;
+}
+
+/* Event */
+if(event === ""){
+    $("#eventError").text("Please select event type");
+    valid = false;
+}
+
+/* Event Type */
+if(event_type === ""){
+    $("#eventTypeError").text("Please select event category");
+    valid = false;
+}
+
+/* Dates */
+if(from_date === ""){
+    $("#fromDateError").text("Select start date");
+    valid = false;
+}
+if(to_date === ""){
+    $("#toDateError").text("Select end date");
+    valid = false;
+}
+if(from_date !== "" && to_date !== "" && from_date > to_date){
+    $("#toDateError").text("End date must be after start date");
+    valid = false;
+}
+
+/* Guests */
+if(guest === ""){
+    $("#guestError").text("Enter number of guests");
+    valid = false;
+}
+else if(!/^[0-9]+$/.test(guest)){
+    $("#guestError").text("Guests must be numeric value");
+    valid = false;
+}
+
+if(!valid){
+    e.preventDefault();
+}
+
+});
+
+});
+</script>
 
 </body>
 </html>
