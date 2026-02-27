@@ -208,9 +208,7 @@ footer h2{
 <div class="mySlides">
 <img src="sl3.jpg">
 </div>
-
 </div>
-
 <!-- MOTO SECTION -->
 <div class="moto">
 <h1>Our Motto</h1>
