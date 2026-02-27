@@ -17,7 +17,7 @@ $message = $_POST['message'];
 <title>Booking Confirmation - Paradise Planners</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-<script src="C:\laragon\www\Project\Event_management\jquery-4.0.0.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
 body{
