@@ -72,25 +72,6 @@ body{
     background:#f4f6f9;
 }
 
-/* ===== NAVBAR ===== */
-.navbar{
-    background:#79b3c9;
-    padding:18px 0;
-    text-align:center;
-}
-
-.navbar a{
-    color:white;
-    text-decoration:none;
-    margin:0 25px;
-    font-weight:500;
-    font-size:16px;
-}
-
-.navbar a:hover{
-    text-decoration:underline;
-}
-
 /* ===== HEADING ===== */
 .page-title{
     text-align:center;
@@ -179,15 +160,6 @@ button:hover{
 
 <body>
 
-<!-- NAVBAR -->
-<div class="navbar">
-    <a href="#">Home</a>
-    <a href="#">Services</a>
-    <a href="#">Expertness</a>
-    <a href="#">Pricing</a>
-    <a href="#">Let's Talk</a>
-    <a href="#">More About Us</a>
-</div>
 
 <!-- HEADING -->
 <div class="page-title">
