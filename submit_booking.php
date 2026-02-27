@@ -53,6 +53,12 @@ h2{
     margin-bottom:25px;
 }
 
+.event-id-box span{
+    color:#003366;
+    font-weight:600;
+    font-size:20px;
+}
+
 .details{
     background:#f4f8fb;
     padding:20px;
@@ -116,6 +122,12 @@ button:hover{
 <a href="services.php">Services</a>
 <a href="verify_booking.php">Track Booking</a>
 </nav>
+
+<div class="event-id-box">
+    🎉 Your Booking Event ID is: <br>
+    <span><?php echo $event_id; ?></span>
+    <br><small>Please save this ID to track your booking.</small>
+</div>
 
 <div class="container">
 
