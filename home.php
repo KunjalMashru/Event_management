@@ -206,7 +206,7 @@ footer h2{
 </div>
 
 <div class="mySlides">
-<img src="IMG-20240727-WA0090.jpg">
+<img src="IMG-20240727-WA0091.jpg">
 </div>
 </div>
 <!-- MOTO SECTION -->
