@@ -198,15 +198,15 @@ footer h2{
 <div class="slideshow-container">
 
 <div class="mySlides">
-<img src="sl1.jpg">
+<img src="IMG-20240727-WA0087.jpg">
 </div>
 
 <div class="mySlides">
-<img src="sl2.jpg">
+<img src="IMG-20240727-WA0088.jpg">
 </div>
 
 <div class="mySlides">
-<img src="sl3.jpg">
+<img src="IMG-20240727-WA0090.jpg">
 </div>
 </div>
 <!-- MOTO SECTION -->
