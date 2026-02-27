@@ -1,136 +1,230 @@
+<?php
+// Demo Data (Later you can connect with database)
+$event_id = "123456"; 
+$password = "admin123";
+
+$name = "Kunjal Mashru";
+$email = "kunjal@email.com";
+$phone = "9876543210";
+$event = "Wedding";
+$event_type = "Big-Budget Event";
+$from_date = "2026-03-10";
+$to_date = "2026-03-12";
+$guest = "300";
+$message = "Royal Theme Wedding";
+
+$event_status = "In Process";
+$payment_status = "Pending";
+$amount = "₹50,000";
+?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Track Your Booking - Paradise Planners</title>
+<title>Verify Booking - Paradise Planners</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins', sans-serif;
-}
-
-/* ===== BODY ===== */
 body{
-    background:#f4f6f9;
+    font-family:'Poppins', sans-serif;
+    background:#f8f9fa;
+    margin:0;
 }
 
-/* ===== HEADING ===== */
-.page-title{
+/* Navbar */
+nav{
+    background:skyblue;
+    padding:15px;
     text-align:center;
-    margin-top:60px;
-    font-size:32px;
-    font-weight:600;
-    color:#333;
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 20px;
 }
 
-/* ===== CARD DESIGN ===== */
-.verify-box{
-    width:420px;
-    margin:40px auto;
+/* Container */
+.container{
+    max-width:800px;
+    margin:50px auto;
     background:white;
     padding:40px;
-    border-radius:18px;
+    border-radius:15px;
     box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+h2{
     text-align:center;
-    animation:fadeIn 0.8s ease;
-}
-
-.verify-box h2{
     margin-bottom:25px;
-    font-weight:500;
-    color:#444;
 }
 
-/* ===== INPUT FIELDS ===== */
-.input-group{
-    margin-bottom:20px;
-}
-
-.input-group input{
-    width:100%;
-    padding:12px 15px;
-    border:1px solid #ccc;
-    border-radius:8px;
-    font-size:14px;
-    transition:0.3s;
-}
-
-.input-group input:focus{
-    border-color:#79b3c9;
-    box-shadow:0 0 6px rgba(121,179,201,0.4);
-    outline:none;
-}
-
-/* ===== BUTTON ===== */
-button{
+input{
     width:100%;
     padding:12px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    background:#003366;
+    color:white;
     border:none;
     border-radius:8px;
-    background:#79b3c9;
-    color:white;
-    font-size:15px;
     cursor:pointer;
-    transition:0.3s;
 }
 
 button:hover{
-    background:#5e9bb2;
+    background:#001f3f;
 }
 
-/* ===== ANIMATION ===== */
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateY(20px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+.details{
+    display:none;
+    margin-top:30px;
+    background:#f4f8fb;
+    padding:20px;
+    border-radius:10px;
 }
 
-/* ===== RESPONSIVE ===== */
-@media(max-width:450px){
-    .verify-box{
-        width:90%;
-        padding:30px;
-    }
+.status-box{
+    padding:12px;
+    border-radius:8px;
+    margin-top:10px;
+    font-weight:500;
+}
+
+.pending{
+    background:#fff3cd;
+    color:#856404;
+}
+
+.approved{
+    background:#d4edda;
+    color:#155724;
+}
+
+.process{
+    background:#cce5ff;
+    color:#004085;
+}
+
+.payment-section{
+    display:none;
+    margin-top:20px;
+}
+.success{
+    color:green;
+    margin-top:10px;
+    font-weight:500;
 }
 </style>
 </head>
 
 <body>
 
+<nav>
+<a href="home.php">Home</a>
+<a href="services.php">Services</a>
+<a href="form.php">Book Event</a>
+</nav>
 
-<!-- HEADING -->
-<div class="page-title">
-    Verify Your Premium Booking
+<div class="container">
+
+<h2>Verify Your Booking</h2>
+
+<input type="text" id="event_id" placeholder="Enter Event ID">
+<input type="password" id="password" placeholder="Enter Password">
+
+<button id="checkBtn">Check Booking Details</button>
+
+<div class="details" id="detailsSection">
+
+<h3>Booking Details</h3>
+
+<p><strong>Name:</strong> <?php echo $name; ?></p>
+<p><strong>Email:</strong> <?php echo $email; ?></p>
+<p><strong>Phone:</strong> <?php echo $phone; ?></p>
+<p><strong>Event:</strong> <?php echo $event; ?></p>
+<p><strong>Event Type:</strong> <?php echo $event_type; ?></p>
+<p><strong>From:</strong> <?php echo $from_date; ?></p>
+<p><strong>To:</strong> <?php echo $to_date; ?></p>
+<p><strong>Guests:</strong> <?php echo $guest; ?></p>
+<p><strong>Message:</strong> <?php echo $message; ?></p>
+
+<h3>Event Status</h3>
+<div class="status-box process" id="eventStatus">
+<?php echo $event_status; ?>
 </div>
 
-<!-- CARD -->
-<div class="verify-box">
-    <h2>Track Your Booking</h2>
-    <form action="check_booking.php" method="POST">
-        
-        <div class="input-group">
-            <input type="text" name="event_id" placeholder="Enter Event ID" required>
-        </div>
+<h3>Payment Details</h3>
+<p><strong>Total Amount:</strong> <?php echo $amount; ?></p>
 
-        <div class="input-group">
-            <input type="password" name="pass" placeholder="Enter Password" required>
-        </div>
-
-        <button type="submit">Track Booking Details</button>
-
-    </form>
+<div class="status-box pending" id="paymentStatus">
+<?php echo $payment_status; ?>
 </div>
+
+<div class="payment-section" id="paymentSection">
+<input type="text" id="upi" placeholder="Enter UPI ID">
+<button id="payBtn">Make Payment</button>
+<div class="success" id="paymentMsg"></div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+$(document).ready(function(){
+
+$("#checkBtn").click(function(){
+
+let enteredID = $("#event_id").val();
+let enteredPass = $("#password").val();
+
+if(enteredID === "<?php echo $event_id; ?>" && 
+   enteredPass === "<?php echo $password; ?>"){
+
+    $("#detailsSection").slideDown();
+    $("#paymentSection").show();
+
+}else{
+    alert("Invalid Event ID or Password");
+}
+
+});
+
+
+$("#payBtn").click(function(){
+
+let upi = $("#upi").val();
+
+if(upi === ""){
+    alert("Enter UPI ID");
+}
+else{
+    $("#paymentMsg").text("Payment Successful!");
+    $("#paymentStatus")
+        .removeClass("pending")
+        .addClass("approved")
+        .text("Paid");
+
+    $("#eventStatus")
+        .removeClass("process")
+        .addClass("approved")
+        .text("Approved");
+
+    $("#paymentSection").hide();
+}
+
+});
+
+});
+</script>
 
 </body>
 </html>
