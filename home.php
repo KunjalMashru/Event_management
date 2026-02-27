@@ -198,15 +198,15 @@ footer h2{
 <div class="slideshow-container">
 
 <div class="mySlides">
-<img src="C:\laragon\www\Project\Event_management\Photos\slide_bar1.jpg">
+<img src="sl1.jpg">
 </div>
 
 <div class="mySlides">
-<img src="C:\laragon\www\Project\Event_management\Photos\slide_bar2.jpg">
+<img src="sl2.jpg">
 </div>
 
 <div class="mySlides">
-<img src="C:\laragon\www\Project\Event_management\Photos\slide_bar3.jpg">
+<img src="sl3.jpg">
 </div>
 
 </div>
