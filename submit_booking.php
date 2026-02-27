@@ -131,13 +131,13 @@ $event_id = rand(100000, 999999);
 <div class="container">
 
 <h2>Booking Details</h2>
-<div class="event-id-box">
+<div class="details">
+<div class="event-id-box" align="center">
     🎉 Your Booking Event ID is: <br>
     <span>
         <?php echo $event_id; ?></span>
     <br><small>Please save this ID to track your booking.</small>
 </div>
-<div class="details">
 <p><strong>Name:</strong> <?php echo $name; ?></p>
 <p><strong>Email:</strong> <?php echo $email; ?></p>
 <p><strong>Phone:</strong> <?php echo $phone; ?></p>
