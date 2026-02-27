@@ -123,9 +123,15 @@ button:hover{
 <a href="verify_booking.php">Track Booking</a>
 </nav>
 
+<?php
+$event_id = rand(100000, 999999); 
+echo $event_id;
+?>
+
 <div class="event-id-box">
     🎉 Your Booking Event ID is: <br>
-    <span><?php echo $event_id; ?></span>
+    <span>
+        <?php echo $event_id; ?></span>
     <br><small>Please save this ID to track your booking.</small>
 </div>
 
