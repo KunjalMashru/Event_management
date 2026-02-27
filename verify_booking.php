@@ -67,52 +67,75 @@
     font-family:'Poppins', sans-serif;
 }
 
-/* ===== BACKGROUND IMAGE ===== */
+/* ===== BODY ===== */
 body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-                url('https://images.unsplash.com/photo-1519167758481-83f29c1c8df0') no-repeat center center/cover;
+    background:#f4f6f9;
 }
 
-/* ===== GLASS CARD ===== */
-.verify-box{
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(15px);
-    padding:40px;
-    width:380px;
-    border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+/* ===== NAVBAR ===== */
+.navbar{
+    background:#79b3c9;
+    padding:18px 0;
     text-align:center;
+}
+
+.navbar a{
     color:white;
-    animation: fadeIn 1s ease;
+    text-decoration:none;
+    margin:0 25px;
+    font-weight:500;
+    font-size:16px;
+}
+
+.navbar a:hover{
+    text-decoration:underline;
+}
+
+/* ===== HEADING ===== */
+.page-title{
+    text-align:center;
+    margin-top:60px;
+    font-size:32px;
+    font-weight:600;
+    color:#333;
+}
+
+/* ===== CARD DESIGN ===== */
+.verify-box{
+    width:420px;
+    margin:40px auto;
+    background:white;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    text-align:center;
+    animation:fadeIn 0.8s ease;
 }
 
 .verify-box h2{
     margin-bottom:25px;
-    font-weight:600;
-    letter-spacing:1px;
+    font-weight:500;
+    color:#444;
 }
 
 /* ===== INPUT FIELDS ===== */
 .input-group{
-    position:relative;
     margin-bottom:20px;
 }
 
 .input-group input{
     width:100%;
     padding:12px 15px;
-    border:none;
-    outline:none;
+    border:1px solid #ccc;
     border-radius:8px;
     font-size:14px;
+    transition:0.3s;
 }
 
 .input-group input:focus{
-    box-shadow:0 0 8px skyblue;
+    border-color:#79b3c9;
+    box-shadow:0 0 6px rgba(121,179,201,0.4);
+    outline:none;
 }
 
 /* ===== BUTTON ===== */
@@ -121,7 +144,7 @@ button{
     padding:12px;
     border:none;
     border-radius:8px;
-    background:skyblue;
+    background:#79b3c9;
     color:white;
     font-size:15px;
     cursor:pointer;
@@ -129,8 +152,7 @@ button{
 }
 
 button:hover{
-    background:#003366;
-    transform:scale(1.05);
+    background:#5e9bb2;
 }
 
 /* ===== ANIMATION ===== */
@@ -157,6 +179,22 @@ button:hover{
 
 <body>
 
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">Expertness</a>
+    <a href="#">Pricing</a>
+    <a href="#">Let's Talk</a>
+    <a href="#">More About Us</a>
+</div>
+
+<!-- HEADING -->
+<div class="page-title">
+    Verify Your Premium Booking
+</div>
+
+<!-- CARD -->
 <div class="verify-box">
     <h2>Track Your Booking</h2>
     <form action="check_booking.php" method="POST">
