@@ -221,7 +221,7 @@ button:hover{
 <label>Additional Message:</label>
 <textarea name="message" rows="4"></textarea>
 
-<button type="submit">Submit Booking</button>
+<button type="submit" href="submit_booking.php">Submit Booking</button>
 
 <div style="text-align:center; margin-top:15px;">
     <p style="font-size:14px;">
