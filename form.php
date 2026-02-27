@@ -210,12 +210,11 @@ button:hover{
     <p style="font-size:14px;">
         Already Registered?
         <a href="verify_booking.php" 
-           style="color:#003366; font-weight:600; text-decoration:none;">
+           style="color:#003366;">
            Click here to track your booking
         </a>
     </p>
 </div>
-
 </form>
 </div>
 

@@ -43,9 +43,8 @@
     <h2>Track Your Booking</h2>
     <form action="check_booking.php" method="POST">
         <input type="text" name="event_id" placeholder="Enter Event ID" required>
-        <input type="text" name="otp" placeholder="Enter OTP" required>
-        <button type="gotp">Generate OTP</button>
-        <button type="submit">Submit</button>
+        <input type="password" name="pass" placeholder="Enter Password" required>
+        <button type="submit">Tack Booking Details</button>
     </form>
 </div>
 
