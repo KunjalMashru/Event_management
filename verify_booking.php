@@ -12,7 +12,6 @@ $from_date = "2026-03-10";
 $to_date = "2026-03-12";
 $guest = "300";
 $message = "Royal Theme Wedding";
-
 $event_status = "In Process";
 $payment_status = "Pending";
 $amount = "₹50,000";
@@ -172,6 +171,7 @@ button:hover{
 <input type="text" id="upi" placeholder="Enter UPI ID">
 <button id="payBtn">Make Payment</button>
 <div class="success" id="paymentMsg"></div>
+<button id="anotherEventBtn" onclick="window.location.href='form.php'">Book Another Event</button>
 </div>
 
 </div>
