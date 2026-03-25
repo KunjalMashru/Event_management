@@ -21,7 +21,7 @@ body{
     color:#333;
 }
 
-/* HEADER (SAME AS HOME) */
+/* HEADER */
 .header{
     text-align:center;
     padding:30px 20px;
@@ -37,23 +37,14 @@ body{
 
 .logo{
     width:150px;
-    height:auto;
 }
 
-.brand-text{
-    text-align:left;
-}
-
-.header h3{
-    margin-top:15px;
-    font-weight:500;
-}
-
-.header h4{
+.brand-text h4{
     color:gray;
 }
 
 /* NAVBAR */
+
 nav{
     background:skyblue;
     position:sticky;
@@ -80,82 +71,57 @@ nav ul li a:hover{
     background:#003366;
 }
 
-/* SERVICES SECTION */
-.services-section{
-    max-width:1200px;
-    margin:60px auto;
-    padding:20px;
+/* SECTION TITLE */
+.section-title{
     text-align:center;
+    margin:50px 0 30px;
 }
 
-.services-section h1{
-    margin-bottom:40px;
+.section-title h1{
+    font-size:32px;
     font-weight:600;
 }
 
-.services-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-    gap:30px;
+/* SERVICE BLOCK */
+.service-block{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    max-width:1100px;
+    margin:40px auto;
+    gap:40px;
+    padding:20px;
 }
 
-.service-card{
-    background:white;
+.service-block img{
+    width:45%;
     border-radius:15px;
-    overflow:hidden;
-    box-shadow:0 8px 20px rgba(0,0,0,0.08);
-    transition:0.3s;
-    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
 }
 
-.service-card:hover{
-    transform:translateY(-10px);
+.service-content{
+    width:50%;
 }
 
-.service-card img{
-    width:100%;
-    height:220px;
-    object-fit:cover;
-    transition:0.3s;
+.service-content h2{
+    margin-bottom:15px;
+    color:#003366;
 }
 
-.service-card h3{
-    margin:15px 0 10px;
-}
-
-.service-card p{
-    padding:0 15px 20px;
-    font-size:14px;
+.service-content p{
     line-height:1.6;
 }
 
-/* IMAGE POPUP */
-.popup{
-    display:none;
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:rgba(0,0,0,0.8);
-    justify-content:center;
-    align-items:center;
-    z-index:2000;
+
+/* REVERSE */
+.reverse{
+    flex-direction:row-reverse;
 }
 
-.popup img{
-    max-width:80%;
-    max-height:80%;
-    border-radius:10px;
-}
-
-.popup span{
-    position:absolute;
-    top:30px;
-    right:40px;
-    font-size:35px;
-    color:white;
-    cursor:pointer;
+/* HOVER EFFECT */
+.service-block:hover{
+    transform:scale(1.02);
+    transition:0.3s;
 }
 
 /* FOOTER */
@@ -175,13 +141,8 @@ footer{
 }
 
 .footer-box{
-    flex:1;
     min-width:250px;
     margin:10px;
-}
-
-.footer-box p{
-    margin:8px 0;
 }
 
 .footer-box i{
@@ -192,7 +153,7 @@ footer{
 
 <body>
 
-<!-- HEADER (CORRECT POSITION NOW) -->
+<!-- HEADER -->
 <div class="header">
     <div class="logo-container">
         <img src="logo.jpg" class="logo">
@@ -215,55 +176,64 @@ footer{
 </ul>
 </nav>
 
-<!-- SERVICES -->
-<section class="services-section">
-<h1>Our Premium Services</h1>
+<!-- TITLE -->
+<div class="section-title">
+<h1>What We Offer</h1>
+<p>Crafting unforgettable experiences with elegance & perfection</p>
+</div>
 
-<div class="services-grid">
-
-<div class="service-card" onclick="openPopup(this)">
+<!-- SERVICE 1 -->
+<div class="service-block">
 <img src="IMG-20240727-WA0083.jpg">
-<h3>Luxury Weddings</h3>
-<p>Elegant décor, flawless coordination, and unforgettable celebrations tailored to your love story.</p>
+<div class="service-content">
+<h2>Luxury Weddings</h2>
+<p>We create magical wedding experiences with premium décor, perfect coordination, and unforgettable memories tailored specially for your love story.</p>
+</div>
 </div>
 
-<div class="service-card" onclick="openPopup(this)">
+<!-- SERVICE 2 -->
+<div class="service-block reverse">
 <img src="IMG-20241128-WA0015.jpg">
-<h3>Destination Events</h3>
-<p>Beach, mountain, or palace — we design breathtaking experiences at dream locations.</p>
+<div class="service-content">
+<h2>Destination Events</h2>
+<p>From beaches to palaces, we design dream destination events with full planning, travel coordination, and luxury arrangements.</p>
+</div>
 </div>
 
-<div class="service-card" onclick="openPopup(this)">
+<!-- SERVICE 3 -->
+<div class="service-block">
 <img src="IMG-20240727-WA0125.jpg">
-<h3>Religious Ceremonies</h3>
-<p>Organized with devotion and perfection, respecting every sacred tradition.</p>
+<div class="service-content">
+<h2>Traditional Ceremonies</h2>
+<p>Respecting traditions with perfection, we organize poojas and rituals with proper arrangements and peaceful ambiance.</p>
+</div>
 </div>
 
-<div class="service-card" onclick="openPopup(this)">
+<!-- SERVICE 4 -->
+<div class="service-block reverse">
 <img src="IMG-20241128-WA0012.jpg">
-<h3>Baby Showers</h3>
-<p>Soft themes, joyful décor, and heartwarming celebrations for your special blessing.</p>
+<div class="service-content">
+<h2>Baby Showers</h2>
+<p>Celebrate your happiness with soft themes, cute decorations, and joyful moments with your loved ones.</p>
+</div>
 </div>
 
-<div class="service-card" onclick="openPopup(this)">
+<!-- SERVICE 5 -->
+<div class="service-block">
 <img src="IMG-20240727-WA0121.jpg">
-<h3>College & Corporate Events</h3>
-<p>Energetic, vibrant, and professionally managed parties and formal gatherings.</p>
+<div class="service-content">
+<h2>Corporate Events</h2>
+<p>Professional and energetic corporate events with perfect execution and creative concepts.</p>
+</div>
 </div>
 
-<div class="service-card" onclick="openPopup(this)">
+<!-- SERVICE 6 -->
+<div class="service-block reverse">
 <img src="IMG-20240727-WA0092.jpg">
-<h3>Elegant Engagements</h3>
-<p>Charming and romantic setups for your special moments of love and commitment.</p>
+<div class="service-content">
+<h2>Engagements</h2>
+<p>Romantic setups and charming themes to make your engagement day truly special and memorable.</p>
 </div>
-
-</div>
-</section>
-
-<!-- IMAGE POPUP -->
-<div class="popup" id="popup">
-<span onclick="closePopup()">&times;</span>
-<img id="popup-img">
 </div>
 
 <!-- FOOTER -->
@@ -287,18 +257,6 @@ footer{
 
 </div>
 </footer>
-
-<script>
-function openPopup(card){
-    let imgSrc = card.querySelector("img").src;
-    document.getElementById("popup-img").src = imgSrc;
-    document.getElementById("popup").style.display = "flex";
-}
-
-function closePopup(){
-    document.getElementById("popup").style.display = "none";
-}
-</script>
 
 </body>
 </html>
