@@ -1,20 +1,27 @@
 <?php
-// Demo Data (Later you can connect with database)
-$event_id = "123456"; 
-$password = "admin123";
+include("db.php");
 
-$name = "Kunjal Mashru";
-$email = "kunjal@email.com";
-$phone = "9876543210";
-$event = "Wedding";
-$event_type = "Big-Budget Event";
-$from_date = "2026-03-10";
-$to_date = "2026-03-12";
-$guest = "300";
-$message = "Royal Theme Wedding";
-$event_status = "In Process";
-$payment_status = "Pending";
-$amount = "₹50,000";
+$data = null;
+
+if(isset($_POST['check'])){
+    $event_id = $_POST['event_id'];
+    $password = $_POST['password'];
+
+    $sql = "SELECT * FROM bookings WHERE event_id='$event_id'";
+    $result = $conn->query($sql);
+
+    if($result->num_rows > 0){
+        $row = $result->fetch_assoc();
+
+        if(password_verify($password, $row['password'])){
+            $data = $row;
+        } else {
+            echo "<script>alert('Invalid Password');</script>";
+        }
+    } else {
+        echo "<script>alert('Invalid Event ID');</script>";
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -83,7 +90,6 @@ button:hover{
 }
 
 .details{
-    display:none;
     margin-top:30px;
     background:#f4f8fb;
     padding:20px;
@@ -113,9 +119,9 @@ button:hover{
 }
 
 .payment-section{
-    display:none;
     margin-top:20px;
 }
+
 .success{
     color:green;
     margin-top:10px;
@@ -136,95 +142,68 @@ button:hover{
 
 <h2>Verify Your Booking</h2>
 
-<input type="text" id="event_id" placeholder="Enter Event ID">
-<input type="password" id="password" placeholder="Enter Password">
+<form method="POST">
+<input type="text" name="event_id" placeholder="Enter Event ID" required>
+<input type="password" name="password" placeholder="Enter Password" required>
+<button name="check">Check Booking Details</button>
+</form>
 
-<button id="checkBtn">Check Booking Details</button>
+<?php if($data){ ?>
 
-<div class="details" id="detailsSection">
+<div class="details">
 
 <h3>Booking Details</h3>
 
-<p><strong>Name:</strong> <?php echo $name; ?></p>
-<p><strong>Email:</strong> <?php echo $email; ?></p>
-<p><strong>Phone:</strong> <?php echo $phone; ?></p>
-<p><strong>Event:</strong> <?php echo $event; ?></p>
-<p><strong>Event Type:</strong> <?php echo $event_type; ?></p>
-<p><strong>From:</strong> <?php echo $from_date; ?></p>
-<p><strong>To:</strong> <?php echo $to_date; ?></p>
-<p><strong>Guests:</strong> <?php echo $guest; ?></p>
-<p><strong>Message:</strong> <?php echo $message; ?></p>
+<p><strong>Name:</strong> <?php echo $data['name']; ?></p>
+<p><strong>Email:</strong> <?php echo $data['email']; ?></p>
+<p><strong>Phone:</strong> <?php echo $data['phone']; ?></p>
+<p><strong>Event:</strong> <?php echo $data['event']; ?></p>
+<p><strong>Event Type:</strong> <?php echo $data['event_type']; ?></p>
+<p><strong>From:</strong> <?php echo $data['from_date']; ?></p>
+<p><strong>To:</strong> <?php echo $data['to_date']; ?></p>
+<p><strong>Guests:</strong> <?php echo $data['guest']; ?></p>
+<p><strong>Message:</strong> <?php echo $data['message']; ?></p>
 
 <h3>Event Status</h3>
-<div class="status-box process" id="eventStatus">
-<?php echo $event_status; ?>
+
+<div class="status-box 
+<?php 
+if($data['status']=='Pending') echo 'pending';
+elseif($data['status']=='Approved') echo 'approved';
+else echo 'process';
+?>">
+<?php echo $data['status']; ?>
 </div>
 
 <h3>Payment Details</h3>
-<p><strong>Total Amount:</strong> <?php echo $amount; ?></p>
+<p><strong>Total Amount:</strong> ₹50,000</p>
 
-<div class="status-box pending" id="paymentStatus">
-<?php echo $payment_status; ?>
+<div class="status-box 
+<?php echo ($data['payment_status']=='Paid') ? 'approved' : 'pending'; ?>">
+<?php echo $data['payment_status']; ?>
 </div>
 
-<div class="payment-section" id="paymentSection">
-<input type="text" id="upi" placeholder="Enter UPI ID">
-<button id="payBtn">Make Payment</button>
-<div class="success" id="paymentMsg"></div>
-<button id="anotherEventBtn" onclick="window.location.href='form.php'">Book Another Event</button>
-</div>
+<?php if($data['payment_status'] == "Pending"){ ?>
+
+<div class="payment-section">
+
+<form action="payment.php" method="POST">
+<input type="hidden" name="event_id" value="<?php echo $data['event_id']; ?>">
+<input type="text" name="upi" placeholder="Enter UPI ID" required>
+<button>Make Payment</button>
+</form>
 
 </div>
 
+<?php } ?>
+
+<button onclick="window.location.href='form.php'">Book Another Event</button>
+
 </div>
 
-<script>
-$(document).ready(function(){
+<?php } ?>
 
-$("#checkBtn").click(function(){
-
-let enteredID = $("#event_id").val();
-let enteredPass = $("#password").val();
-
-if(enteredID === "<?php echo $event_id; ?>" && 
-   enteredPass === "<?php echo $password; ?>"){
-
-    $("#detailsSection").slideDown();
-    $("#paymentSection").show();
-
-}else{
-    alert("Invalid Event ID or Password");
-}
-
-});
-
-
-$("#payBtn").click(function(){
-
-let upi = $("#upi").val();
-
-if(upi === ""){
-    alert("Enter UPI ID");
-}
-else{
-    $("#paymentMsg").text("Payment Successful!");
-    $("#paymentStatus")
-        .removeClass("pending")
-        .addClass("approved")
-        .text("Paid");
-
-    $("#eventStatus")
-        .removeClass("process")
-        .addClass("approved")
-        .text("Approved");
-
-    $("#paymentSection").hide();
-}
-
-});
-
-});
-</script>
+</div>
 
 </body>
 </html>
