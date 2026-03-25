@@ -6,15 +6,6 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<div class="header">
-    <div class="logo-container">
-        <img src="logo.jpg" class="logo">
-        <div class="brand-text">
-            <h3>Want to plan an Elegant Occasion?</h3>
-            <h4>Let’s meet Paradise Planners</h4>
-        </div>
-    </div>
-</div>
 <style>
 *{
     margin:0;
@@ -77,20 +68,17 @@ nav ul li a:hover{
     padding:30px 20px;
 }
 
-.header img{
-    width:250px;
-    height:auto;
+.logo-container{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
-.header h3{
-    margin-top:15px;
-    font-weight:500;
+.logo{
+    width:150px;
 }
-
-.header h4{
-    color:gray;
-}
-
 /* SLIDESHOW */
 .slideshow-container{
     max-width:1000px;
@@ -182,6 +170,17 @@ footer h2{
 </head>
 
 <body>
+<!-- HEADER -->
+<div class="header">
+    <div class="logo-container">
+        <img src="logo.jpg" class="logo">
+        <div class="brand-text">
+            <h3>Want to plan an Elegant Occasion?</h3>
+            <h4>Let’s meet Paradise Planners</h4>
+        </div>
+    </div>
+</div>
+
 <!-- NAVBAR -->
 <nav>
 <ul>
