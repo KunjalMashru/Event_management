@@ -6,10 +6,7 @@
 <title>Event Booking - Paradise Planners</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<!-- jQuery CDN -->
-<script src="C:\laragon\www\Project\Event_management\jquery-4.0.0.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <style>
 *{
@@ -20,8 +17,7 @@
 }
 
 body{
-    background:#f8f9fa;
-    color:#333;
+    background:#f4f6fb;
 }
 
 /* HEADER */
@@ -40,17 +36,7 @@ body{
 
 .logo{
     width:150px;
-    height:auto;
 }
-
-.brand-text{
-    text-align:left;
-}
-
-.brand-text h4{
-    color:gray;
-}
-
 /* NAVBAR */
 nav{
     background:skyblue;
@@ -78,65 +64,68 @@ nav ul li a:hover{
     background:#003366;
 }
 
-/* FORM SECTION */
-.form-section{
-    max-width:700px;
-    margin:60px auto;
+
+/* FORM */
+.form-container{
+    max-width:650px;
+    margin:50px auto;
     background:white;
-    padding:40px;
-    border-radius:15px;
-    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
 }
 
-.form-section h2{
+h2{
     text-align:center;
-    margin-bottom:30px;
-}
-
-form{
-    display:flex;
-    flex-direction:column;
+    margin-bottom:25px;
+    color:#0a1f44;
 }
 
 label{
+    display:block;
     margin-top:15px;
     font-weight:500;
 }
 
 input, select, textarea{
-    padding:12px;
+    width:100%;
+    padding:10px;
     margin-top:5px;
-    border-radius:8px;
+    border-radius:6px;
     border:1px solid #ccc;
-    font-size:14px;
 }
 
 input:focus, select:focus, textarea:focus{
     outline:none;
-    border-color:skyblue;
+    border-color:#0a1f44;
 }
 
+/* ERROR */
+.error{
+    color:red;
+    font-size:13px;
+    margin-top:3px;
+}
+
+/* BUTTON */
 button{
+    width:100%;
     margin-top:25px;
     padding:12px;
-    background:#003366;
+    background:#0a1f44;
     color:white;
     border:none;
     border-radius:8px;
     cursor:pointer;
-    font-size:15px;
-    transition:0.3s;
 }
 
 button:hover{
-    background:#001f3f;
+    background:#132f66;
 }
 
-/* Error Style */
-.error{
-    color:red;
-    font-size:13px;
-    margin-top:4px;
+.link{
+    text-align:center;
+    margin-top:15px;
 }
 </style>
 </head>
@@ -164,22 +153,32 @@ button:hover{
 </ul>
 </nav>
 
-<div class="form-section">
+<div class="form-container">
 <h2>Event Booking Form</h2>
 
 <form id="bookingForm" action="submit_booking.php" method="POST">
 
-<label>Full Name:</label>
+<label>Full Name</label>
 <input type="text" id="name" name="name">
 <div class="error" id="nameError"></div>
 
-<label>Email:</label>
+<label>Email</label>
 <input type="text" id="email" name="email">
 <div class="error" id="emailError"></div>
 
-<label>Phone Number:</label>
+<label>Phone</label>
 <input type="text" id="phone" name="phone">
 <div class="error" id="phoneError"></div>
+
+<label>Event</label>
+<select id="event" name="event">
+<option value="">Select Event</option>
+<option>Wedding</option>
+<option>Birthday</option>
+<option>Baby Shower</option>
+<option>Corporate Event</option>
+</select>
+<div class="error" id="eventError"></div>
 
 <label>Event Type:</label>
 <select id="event" name="event">
@@ -195,49 +194,33 @@ button:hover{
 <option value="Concert">Concert</option>
 <option value="Other">Other</option>
 </select>
-<div class="error" id="eventError"></div>
+<div class="error" id="typeError"></div>
 
-<label>Type of Event:</label>
-<select id="event_type" name="event_type">
-<option value="">Select Type</option>
-<option value="Budget-Friendly">Budget-Friendly Event</option>
-<option value="BigBudget">Big-Budget Event</option>
-<option value="ExtraOrdinary">ExtraOrdinary Event</option>
-</select>
-<div class="error" id="eventTypeError"></div>
-
-<label>From Date:</label>
+<label>From Date</label>
 <input type="date" id="from_date" name="from_date">
-<div class="error" id="fromDateError"></div>
+<div class="error" id="fromError"></div>
 
-<label>To Date:</label>
+<label>To Date</label>
 <input type="date" id="to_date" name="to_date">
-<div class="error" id="toDateError"></div>
+<div class="error" id="toError"></div>
 
-<label>Number of Guests:</label>
+<label>No. of Guests</label>
 <input type="text" id="guest" name="guest">
 <div class="error" id="guestError"></div>
 
-<label>Additional Message:</label>
-<textarea name="message" rows="4"></textarea>
+<label>Message</label>
+<textarea name="message"></textarea>
 
-<button type="submit" href="submit_booking.php">Submit Booking</button>
+<button type="submit">Submit Booking</button>
 
-<div style="text-align:center; margin-top:15px;">
-    <p style="font-size:14px;">
-        Already Registered?
-        <a href="verify_booking.php" style="color:#003366; font-weight:600; text-decoration:none;">
-           Click here to track your booking
-        </a>
-    </p>
+<div class="link">
+<p>Already booked? <a href="verify_booking.php">Track here</a></p>
 </div>
 
 </form>
 </div>
 
 <script>
-$(document).ready(function(){
-
 $("#bookingForm").submit(function(e){
 
 let valid = true;
@@ -247,79 +230,77 @@ let name = $("#name").val().trim();
 let email = $("#email").val().trim();
 let phone = $("#phone").val().trim();
 let event = $("#event").val();
-let event_type = $("#event_type").val();
-let from_date = $("#from_date").val();
-let to_date = $("#to_date").val();
+let type = $("#event_type").val();
+let from = $("#from_date").val();
+let to = $("#to_date").val();
 let guest = $("#guest").val().trim();
 
-/* Name */
+/* NAME */
 if(name === ""){
-    $("#nameError").text("Full Name is required");
+    $("#nameError").text("Enter your name");
     valid = false;
 }
 
-/* Email */
-let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/* EMAIL */
+let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 if(email === ""){
-    $("#emailError").text("Email is required");
+    $("#emailError").text("Enter email");
     valid = false;
 }
-else if(!emailPattern.test(email)){
-    $("#emailError").text("Enter valid email address");
+else if(!pattern.test(email)){
+    $("#emailError").text("Invalid email");
     valid = false;
 }
 
-/* Phone */
+/* PHONE */
 if(phone === ""){
-    $("#phoneError").text("Phone number is required");
+    $("#phoneError").text("Enter phone number");
     valid = false;
 }
 else if(!/^[0-9]{10}$/.test(phone)){
-    $("#phoneError").text("Enter valid 10 digit phone number");
+    $("#phoneError").text("Enter valid 10 digit number");
     valid = false;
 }
 
-/* Event */
+/* EVENT */
 if(event === ""){
-    $("#eventError").text("Please select event type");
+    $("#eventError").text("Select event");
     valid = false;
 }
 
-/* Event Type */
-if(event_type === ""){
-    $("#eventTypeError").text("Please select event category");
+/* TYPE */
+if(type === ""){
+    $("#typeError").text("Select type");
     valid = false;
 }
 
-/* Dates */
-if(from_date === ""){
-    $("#fromDateError").text("Select start date");
+/* DATES */
+if(from === ""){
+    $("#fromError").text("Select start date");
     valid = false;
 }
-if(to_date === ""){
-    $("#toDateError").text("Select end date");
+if(to === ""){
+    $("#toError").text("Select end date");
     valid = false;
 }
-if(from_date !== "" && to_date !== "" && from_date > to_date){
-    $("#toDateError").text("End date must be after start date");
+if(from !== "" && to !== "" && from > to){
+    $("#toError").text("End date must be after start");
     valid = false;
 }
 
-/* Guests */
+/* GUEST */
 if(guest === ""){
-    $("#guestError").text("Enter number of guests");
+    $("#guestError").text("Enter guests");
     valid = false;
 }
 else if(!/^[0-9]+$/.test(guest)){
-    $("#guestError").text("Guests must be numeric value");
+    $("#guestError").text("Only numbers allowed");
     valid = false;
 }
 
 if(!valid){
     e.preventDefault();
 }
-
-});
 
 });
 </script>
