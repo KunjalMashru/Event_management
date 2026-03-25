@@ -37,20 +37,6 @@ body{
 
 .logo{
     width:150px;
-    height:auto;
-}
-
-.brand-text{
-    text-align:left;
-}
-
-.header h3{
-    margin-top:15px;
-    font-weight:500;
-}
-
-.header h4{
-    color:gray;
 }
 
 /* NAVBAR (SAME AS SERVICES) */
