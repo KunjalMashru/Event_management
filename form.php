@@ -149,7 +149,6 @@ button:hover{
 <li><a href="expertness.php">Expertness</a></li>
 <li><a href="pricing.php">Pricing</a></li>
 <li><a href="form.php">Let's Talk</a></li>
-<li><a href="moreaboutus.php">More About Us</a></li>
 </ul>
 </nav>
 
@@ -157,30 +156,19 @@ button:hover{
 <h2>Event Booking Form</h2>
 
 <form id="bookingForm" action="submit_booking.php" method="POST">
-
-<label>Full Name</label>
+<label>Enter Your Full Name:</label>
 <input type="text" id="name" name="name">
 <div class="error" id="nameError"></div>
 
-<label>Email</label>
+<label>Enter Your Email:</label>
 <input type="text" id="email" name="email">
 <div class="error" id="emailError"></div>
 
-<label>Phone</label>
+<label>Enter Your Phone Number:</label>
 <input type="text" id="phone" name="phone">
 <div class="error" id="phoneError"></div>
 
-<label>Event</label>
-<select id="event" name="event">
-<option value="">Select Event</option>
-<option>Wedding</option>
-<option>Birthday</option>
-<option>Baby Shower</option>
-<option>Corporate Event</option>
-</select>
-<div class="error" id="eventError"></div>
-
-<label>Event Type:</label>
+<label>Choose an Event:</label>
 <select id="event" name="event">
 <option value="">Select Event</option>
 <option value="Wedding">Wedding</option>
@@ -194,24 +182,35 @@ button:hover{
 <option value="Concert">Concert</option>
 <option value="Other">Other</option>
 </select>
+<div class="error" id="eventError"></div>
+
+
+<label>Choose an Event Type:</label>
+<select id="event_type" name="event_type">
+<option value="">Select Event Type</option>
+<option value="Budget-Friendly">Budget-Friendly</option>
+<option value="Big-Budget">Big-Budget</option>
+<option value="ExtraOrdinary">Extra Ordinary</option>
+</select>
 <div class="error" id="typeError"></div>
 
-<label>From Date</label>
+<label>Enter From Date:</label>
 <input type="date" id="from_date" name="from_date">
 <div class="error" id="fromError"></div>
 
-<label>To Date</label>
+<label>Enter To Date:</label>
 <input type="date" id="to_date" name="to_date">
 <div class="error" id="toError"></div>
 
-<label>No. of Guests</label>
+<label>Enter Number of Guests:</label>
 <input type="text" id="guest" name="guest">
 <div class="error" id="guestError"></div>
 
-<label>Message</label>
+<label>Enter Your Message:</label>
 <textarea name="message"></textarea>
 
 <button type="submit">Submit Booking</button>
+
 
 <div class="link">
 <p>Already booked? <a href="verify_booking.php">Track here</a></p>
@@ -244,7 +243,7 @@ if(name === ""){
 /* EMAIL */
 let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 if(email === ""){
-    $("#emailError").text("Enter email");
+    $("#emailError").text("Enter Valid Email");
     valid = false;
 }
 else if(!pattern.test(email)){

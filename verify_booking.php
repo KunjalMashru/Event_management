@@ -2,13 +2,17 @@
 include("db.php");
 
 $data = null;
+$error = "";
 
 if(isset($_POST['check'])){
+
     $event_id = $_POST['event_id'];
     $password = $_POST['password'];
 
-    $sql = "SELECT * FROM bookings WHERE event_id='$event_id'";
-    $result = $conn->query($sql);
+    $stmt = $conn->prepare("SELECT * FROM bookings WHERE event_id=?");
+    $stmt->bind_param("s",$event_id);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
     if($result->num_rows > 0){
         $row = $result->fetch_assoc();
@@ -16,10 +20,11 @@ if(isset($_POST['check'])){
         if(password_verify($password, $row['password'])){
             $data = $row;
         } else {
-            echo "<script>alert('Invalid Password');</script>";
+            $error = "Invalid Password!";
         }
+
     } else {
-        echo "<script>alert('Invalid Event ID');</script>";
+        $error = "Event ID not found!";
     }
 }
 ?>
@@ -30,42 +35,40 @@ if(isset($_POST['check'])){
 <title>Verify Booking - Paradise Planners</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
 <style>
 body{
-    font-family:'Poppins', sans-serif;
-    background:#f8f9fa;
     margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to right,#0a1f44,#1a3c7c);
 }
 
-/* Navbar */
+/* NAVBAR */
 nav{
-    background:skyblue;
+    background:#061733;
     padding:15px;
     text-align:center;
 }
 nav a{
     color:white;
-    text-decoration:none;
     margin:0 20px;
+    text-decoration:none;
+}
+nav a:hover{
+    color:#00c6ff;
 }
 
-/* Container */
+/* CONTAINER */
 .container{
-    max-width:800px;
-    margin:50px auto;
+    max-width:750px;
+    margin:60px auto;
     background:white;
     padding:40px;
     border-radius:15px;
-    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
 }
 
-h2{
-    text-align:center;
-    margin-bottom:25px;
-}
-
+/* INPUT */
 input{
     width:100%;
     padding:12px;
@@ -73,29 +76,41 @@ input{
     border-radius:8px;
     border:1px solid #ccc;
 }
+input:focus{
+    border-color:#0a1f44;
+    outline:none;
+}
 
+/* BUTTON */
 button{
+    width:100%;
     margin-top:15px;
     padding:12px;
-    width:100%;
-    background:#003366;
+    background:#0a1f44;
     color:white;
     border:none;
     border-radius:8px;
     cursor:pointer;
 }
-
 button:hover{
-    background:#001f3f;
+    background:#132f66;
 }
 
+/* ERROR */
+.error{
+    color:red;
+    margin-top:10px;
+}
+
+/* DETAILS */
 .details{
     margin-top:30px;
-    background:#f4f8fb;
+    background:#f4f7fb;
     padding:20px;
     border-radius:10px;
 }
 
+/* STATUS */
 .status-box{
     padding:12px;
     border-radius:8px;
@@ -105,21 +120,22 @@ button:hover{
 
 .pending{
     background:#fff3cd;
-    color:#856404;
 }
-
-.approved{
-    background:#d4edda;
-    color:#155724;
-}
-
 .process{
     background:#cce5ff;
-    color:#004085;
+}
+.approved{
+    background:#d4edda;
+}
+.rejected{
+    background:#f8d7da;
+    color:#721c24;
 }
 
+/* PAYMENT */
 .payment-section{
     margin-top:20px;
+    display:none;
 }
 
 .success{
@@ -128,6 +144,9 @@ button:hover{
     font-weight:500;
 }
 </style>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
 </head>
 
 <body>
@@ -140,13 +159,20 @@ button:hover{
 
 <div class="container">
 
-<h2>Verify Your Booking</h2>
+<h2 style="text-align:center;">Verify Your Booking</h2>
 
 <form method="POST">
-<input type="text" name="event_id" placeholder="Enter Event ID" required>
-<input type="password" name="password" placeholder="Enter Password" required>
-<button name="check">Check Booking Details</button>
+<input type="text" name="event_id" placeholder="Enter Event ID">
+<input type="password" name="password" placeholder="Enter Password">
+<button type="submit" name="check">Check Booking</button>
 </form>
+<button type="button" onclick="window.location.href='admin_login.php'">
+Admin Login
+</button>
+
+<?php if($error != ""){ ?>
+<div class="error"><?php echo $error; ?></div>
+<?php } ?>
 
 <?php if($data){ ?>
 
@@ -158,52 +184,95 @@ button:hover{
 <p><strong>Email:</strong> <?php echo $data['email']; ?></p>
 <p><strong>Phone:</strong> <?php echo $data['phone']; ?></p>
 <p><strong>Event:</strong> <?php echo $data['event']; ?></p>
-<p><strong>Event Type:</strong> <?php echo $data['event_type']; ?></p>
+<p><strong>Type:</strong> <?php echo $data['event_type']; ?></p>
 <p><strong>From:</strong> <?php echo $data['from_date']; ?></p>
 <p><strong>To:</strong> <?php echo $data['to_date']; ?></p>
 <p><strong>Guests:</strong> <?php echo $data['guest']; ?></p>
 <p><strong>Message:</strong> <?php echo $data['message']; ?></p>
 
-<h3>Event Status</h3>
+<?php
+$status = $data['status'] ?? 'In Process';
 
-<div class="status-box 
-<?php 
-if($data['status']=='Pending') echo 'pending';
-elseif($data['status']=='Approved') echo 'approved';
-else echo 'process';
-?>">
-<?php echo $data['status']; ?>
+$class = "process";
+
+if($status == "Approved"){
+    $class = "approved";
+}
+elseif($status == "Rejected"){
+    $class = "rejected";
+}
+elseif($status == "In Process"){
+    $class = "process";
+}
+?>
+
+<div class="status-box <?php echo $class; ?>">
+    <?php echo $status; ?>
 </div>
 
 <h3>Payment Details</h3>
-<p><strong>Total Amount:</strong> ₹50,000</p>
-
-<div class="status-box 
-<?php echo ($data['payment_status']=='Paid') ? 'approved' : 'pending'; ?>">
-<?php echo $data['payment_status']; ?>
+<?php
+if($data['event']=='Budget-Friendly'){
+    $amount = "$50,000";
+}
+else if($data['event']=='Big-Budget'){
+    $amount = "$1,00,000";
+}
+else{
+    $amount = "$1,50,000";
+}
+?>
+<p><strong>Amount:</strong> <?php echo $amount; ?></p>
+<div class="status-box pending" id="paymentStatus">
+<?php echo $data['payment'] ?? 'Pending'; ?>
 </div>
 
-<?php if($data['payment_status'] == "Pending"){ ?>
+<button onclick="window.location.href='payment.php?event_id=<?php echo $data['event_id']; ?>'">
+Make Payment
+</button>
 
-<div class="payment-section">
-
-<form action="payment.php" method="POST">
-<input type="hidden" name="event_id" value="<?php echo $data['event_id']; ?>">
-<input type="text" name="upi" placeholder="Enter UPI ID" required>
-<button>Make Payment</button>
-</form>
+<div class="payment-section" id="paymentSection">
+<input type="text" id="upi" placeholder="Enter UPI ID">
+<button id="payBtn">Pay Now</button>
+<div class="success" id="msg"></div>
+</div>
 
 </div>
 
 <?php } ?>
 
-<button onclick="window.location.href='form.php'">Book Another Event</button>
-
 </div>
 
-<?php } ?>
+<script>
+$("#payToggle").click(function(e){
+    e.preventDefault();
+    $("#paymentSection").slideToggle();
+});
 
-</div>
+$("#payBtn").click(function(){
+
+let upi = $("#upi").val();
+
+if(upi === ""){
+    alert("Enter UPI ID");
+}
+else{
+    $("#msg").text("Payment Successful!");
+
+    $("#paymentStatus")
+        .removeClass("pending")
+        .addClass("approved")
+        .text("Paid");
+
+    $("#eventStatus")
+        .removeClass("process")
+        .addClass("approved")
+        .text("Approved");
+
+    $("#paymentSection").hide();
+}
+});
+</script>
 
 </body>
 </html>

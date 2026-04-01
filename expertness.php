@@ -143,7 +143,6 @@ footer{
     background:#003366;
     color:white;
     padding:40px 20px;
-    margin-top:60px;
 }
 
 .footer-container{
@@ -160,12 +159,17 @@ footer{
     margin:10px;
 }
 
+footer h2{
+    margin-bottom:15px;
+}
+
 .footer-box p{
     margin:8px 0;
 }
 
 .footer-box i{
     margin-right:10px;
+    font-size:18px;
 }
 </style>
 </head>
@@ -191,7 +195,6 @@ footer{
 <li><a href="expertness.php" class="active">Expertness</a></li>
 <li><a href="pricing.php">Pricing</a></li>
 <li><a href="form.php">Let's Talk</a></li>
-<li><a href="moreaboutus.php">More About Us</a></li>
 </ul>
 </nav>
 

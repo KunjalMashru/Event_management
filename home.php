@@ -189,7 +189,6 @@ footer h2{
 <li><a href="expertness.php">Expertness</a></li>
 <li><a href="pricing.php">Pricing</a></li>
 <li><a href="form.php">Let's Talk</a></li>
-<li><a href="moreaboutus.php">More About Us</a></li>
 </ul>
 </nav>
 
