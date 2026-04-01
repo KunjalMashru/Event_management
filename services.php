@@ -51,7 +51,58 @@ nav{
     top:0;
     z-index:1000;
 }
+.nav-links{
+    list-style:none;
+    display:flex;
+}
 
+.nav-links li{
+    margin-left:20px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+}
+
+.nav-links a:hover{
+    color:#00c6ff;
+}
+
+/* HAMBURGER */
+.menu-toggle{
+    display:none;
+    font-size:24px;
+    color:white;
+    cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        background:#061733;
+        position:absolute;
+        top:60px;
+        right:0;
+        width:200px;
+        padding:10px;
+    }
+
+    .nav-links li{
+        margin:10px 0;
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+}
 nav ul{
     display:flex;
     justify-content:center;
@@ -158,6 +209,11 @@ footer h2{
     font-size:18px;
 }
 </style>
+<script>
+document.getElementById("menu-toggle").onclick = function(){
+    document.getElementById("nav-links").classList.toggle("show");
+}
+</script>
 </head>
 
 <body>
@@ -175,7 +231,10 @@ footer h2{
 
 <!-- NAVBAR -->
 <nav>
-<ul>
+    <div class="menu-toggle" id="menu-toggle">
+            ☰
+        </div>
+<ul class="nav-links" id="nav-links">
 <li><a href="home.php">Home</a></li>
 <li><a href="services.php">Services</a></li>
 <li><a href="expertness.php">Expertness</a></li>

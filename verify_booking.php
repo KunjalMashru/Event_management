@@ -230,6 +230,19 @@ else{
 <button onclick="window.location.href='payment.php?event_id=<?php echo $data['event_id']; ?>'">
 Make Payment
 </button>
+<br>
+
+<!-- Cancel Event -->
+<a href="cancel_booking.php?event_id=<?php echo $data['event_id']; ?>">
+    <button style="background:#dc3545;">Cancel Event</button>
+</a>
+
+<!-- Edit Booking -->
+<a href="edit_booking.php?event_id=<?php echo $data['event_id']; ?>">
+    <button style="background:#ffc107;color:black;margin-top:10px;">
+        Edit Booking
+    </button>
+</a>
 
 <div class="payment-section" id="paymentSection">
 <input type="text" id="upi" placeholder="Enter UPI ID">
