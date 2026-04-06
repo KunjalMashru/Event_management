@@ -240,7 +240,7 @@ Make Payment
 <!-- Edit Booking -->
 <a href="edit_booking.php?event_id=<?php echo $data['event_id']; ?>">
     <button style="background:#ffc107;color:black;margin-top:10px;">
-        Edit Booking
+        Edit Event
     </button>
 </a>
 
