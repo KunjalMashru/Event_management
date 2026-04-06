@@ -14,6 +14,8 @@ $result = $conn->query("SELECT * FROM bookings ORDER BY id DESC");
 <!DOCTYPE html>
 <html>
 <head>
+
+
 <title>Admin Panel</title>
 
 <style>
@@ -28,6 +30,9 @@ nav{
     color:white;
     padding:15px;
     text-align:center;
+}
+nav a{
+    align-items: right;
 }
 
 .container{
@@ -56,6 +61,7 @@ button{
     border:none;
     border-radius:5px;
     cursor:pointer;
+    align-items: center;
 }
 
 .approve{ background:green; color:white; }
@@ -66,9 +72,8 @@ button{
 </head>
 
 <body>
-
 <nav>
-<h2>Admin Panel - Paradise Planners</h2>
+<h2 align="center">Admin Panel - Paradise Planners</h2>
 <a href="logout.php"><button class="logout">Logout</button></a>
 </nav>
 
