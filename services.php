@@ -260,7 +260,7 @@ document.getElementById("menu-toggle").onclick = function(){
 
 <!-- SERVICE 2 -->
 <div class="service-block reverse">
-<img src="destination_wedding.jpg">
+<img src="Photos/destination_wedding.jpg">
 <div class="service-content">
 <h2>Destination Events</h2>
 <p>From beaches to palaces, we design dream destination events with full planning, travel coordination, and luxury arrangements.</p>
@@ -269,7 +269,7 @@ document.getElementById("menu-toggle").onclick = function(){
 
 <!-- SERVICE 3 -->
 <div class="service-block">
-<img src="IMG-20240727-WA0125.jpg">
+<img src="Photos/traditional_wed.jpg">
 <div class="service-content">
 <h2>Traditional Ceremonies</h2>
 <p>Respecting traditions with perfection, we organize poojas and rituals with proper arrangements and peaceful ambiance.</p>
@@ -278,7 +278,7 @@ document.getElementById("menu-toggle").onclick = function(){
 
 <!-- SERVICE 4 -->
 <div class="service-block reverse">
-<img src="IMG-20241128-WA0012.jpg">
+<img src="Photos/baby_shower.jpg">
 <div class="service-content">
 <h2>Baby Showers</h2>
 <p>Celebrate your happiness with soft themes, cute decorations, and joyful moments with your loved ones.</p>
@@ -287,7 +287,7 @@ document.getElementById("menu-toggle").onclick = function(){
 
 <!-- SERVICE 5 -->
 <div class="service-block">
-<img src="IMG-20240727-WA0121.jpg">
+<img src="Photos/corporate_event.jpg">
 <div class="service-content">
 <h2>Corporate Events</h2>
 <p>Professional and energetic corporate events with perfect execution and creative concepts.</p>
