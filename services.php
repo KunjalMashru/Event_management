@@ -260,7 +260,7 @@ document.getElementById("menu-toggle").onclick = function(){
 
 <!-- SERVICE 2 -->
 <div class="service-block reverse">
-<img src="IMG-20241128-WA0015.jpg">
+<img src="destination_wedding.jpg">
 <div class="service-content">
 <h2>Destination Events</h2>
 <p>From beaches to palaces, we design dream destination events with full planning, travel coordination, and luxury arrangements.</p>
