@@ -274,12 +274,12 @@ document.getElementById("menu-toggle").onclick = function(){
 </div>
 
 <div class="gallery-card" onclick="openPopup(this)">
-<img src="IMG-20241128-WA0005.jpg">
+<img src="Photos/formal_parties.jpg">
 <h3>Formal Parties</h3>
 </div>
 
 <div class="gallery-card" onclick="openPopup(this)">
-<img src="IMG-20241128-WA0016.jpg">
+<img src="Photos/destination_wed2.jpg">
 <h3>Destination Weddings</h3>
 </div>
 
@@ -304,7 +304,7 @@ document.getElementById("menu-toggle").onclick = function(){
 </div>
 
 <div class="gallery-card" onclick="openPopup(this)">
-<img src="IMG-20241128-WA0009.jpg">
+<img src="Photos/friend_get_togather.jpg">
 <h3>Friends Get-Together</h3>
 </div>
 </section>
