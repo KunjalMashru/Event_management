@@ -1,0 +1,105 @@
+# Dynamic Home Page Editor - Setup Instructions
+
+## Step 1: Create Database Table
+1. Open your browser and navigate to:
+   ```
+   http://localhost/Project/Event_management/Admin/create_home_table.php
+   ```
+2. You should see: "home_content table created successfully!"
+
+## Step 2: Migrate Existing Data
+1. Navigate to:
+   ```
+   http://localhost/Project/Event_management/Admin/migrate_home_data.php
+   ```
+2. You should see: "Migration completed successfully! All home page content has been added to the database."
+
+## Step 3: Access Admin Panel
+1. Login to admin panel:
+   ```
+   http://localhost/Project/Event_management/Admin/admin_login.php
+   ```
+2. Use credentials:
+   - Username: admin
+   - Password: admin123
+
+## Step 4: Edit Home Page Content
+1. After login, click "Edit Home" in the sidebar
+2. You will see all home page content organized by sections:
+   - Header Section (logo and brand text)
+   - Slideshow Images
+   - Motto Section
+   - Gallery Images
+   - Footer Section (contact info and locations)
+
+## Features Available:
+
+### Add Content
+- Click "Add Content" button at the top or section-specific add buttons
+- Select section (Header/Slideshow/Motto/Gallery/Footer)
+- Choose content type (Text or Image)
+- Fill in the details
+- Click "Save Content"
+
+### Edit Content
+- Click "Edit" button on any content item
+- Modify the text or upload a new image
+- Click "Save Content"
+
+### Delete Content
+- Click "Delete" button on any content item
+- Confirm the deletion
+- Content and associated image files will be removed
+
+## Step 5: View Changes
+1. Visit the home page:
+   ```
+   http://localhost/Project/Event_management/home.php
+   ```
+2. All changes made in admin panel will be reflected immediately
+
+## Important Notes:
+
+### Image Upload
+- Supported formats: JPG, JPEG, PNG, GIF
+- Maximum file size: 5MB
+- Images are stored in the /Photos directory
+- Old images are automatically deleted when replaced
+
+### Database Structure
+The `home_content` table stores:
+- `section`: Content section (header, slideshow, motto, gallery, footer)
+- `content_type`: Type of content (text, image, html)
+- `title`: Identifier for the content
+- `content`: Text content (for text type)
+- `image_path`: Path to image file (for image type)
+- `display_order`: Order of display within section
+- `is_active`: Whether content is active (1) or hidden (0)
+
+### Fallback Content
+If no dynamic content exists in the database, the home page will display the original static content as fallback.
+
+## Troubleshooting:
+
+### Images Not Showing
+1. Check if Photos directory has proper permissions
+2. Verify image paths in database are correct
+3. Check browser console for 404 errors
+
+### Database Connection Error
+1. Verify database credentials in db.php
+2. Ensure MySQL server is running
+3. Check if 'event_management' database exists
+
+### Permission Issues
+1. Ensure /Photos directory is writable (chmod 755 or 777)
+2. Check PHP upload settings in php.ini:
+   - upload_max_filesize = 5M
+   - post_max_size = 8M
+
+## Security Features:
+- Session-based authentication required for all admin pages
+- File upload validation (type and size)
+- SQL injection prevention using prepared statements
+- XSS prevention with htmlspecialchars
+- Image file cleanup on deletion
