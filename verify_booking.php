@@ -166,9 +166,12 @@ button:hover{
 <input type="password" name="password" placeholder="Enter Password">
 <button type="submit" name="check">Check Booking</button>
 </form>
-<button type="button" onclick="window.location.href='admin_login.php'">
+<button type="button" onclick="window.location.href='Admin/admin_login.php'">
 Admin Login
 </button>
+<p style="margin-top:10px;text-align:center;">
+<a href="forget_password.php" style="color:#00c6ff;">Forgot Password?</a>
+</p>
 
 <?php if($error != ""){ ?>
 <div class="error"><?php echo $error; ?></div>
@@ -213,13 +216,13 @@ elseif($status == "In Process"){
 <h3>Payment Details</h3>
 <?php
 if($data['event']=='Budget-Friendly'){
-    $amount = "$50,000";
+    $amount = "₹1,00,000";
 }
 else if($data['event']=='Big-Budget'){
-    $amount = "$1,00,000";
+    $amount = "₹2,00,000";
 }
 else{
-    $amount = "$1,50,000";
+    $amount = "₹5,00,000";
 }
 ?>
 <p><strong>Amount:</strong> <?php echo $amount; ?></p>
