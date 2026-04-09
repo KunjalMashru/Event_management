@@ -745,30 +745,30 @@ $plan3_features_list = $plan3_features ? explode(',', $plan3_features['content']
 
 <tr>
 <td>Venue</td>
-<td>$500 - $2000</td>
-<td>$10k - $50k</td>
-<td>$50k+</td>
+<td>₹50k - ₹2,00,000</td>
+<td>₹1,50,000 - ₹5,00,000</td>
+<td>₹5,00,000+</td>
 </tr>
 
 <tr>
 <td>Catering</td>
-<td>$10 - $30</td>
-<td>$100 - $300</td>
-<td>$200+</td>
+<td>₹1,00,000 - $3,00,000</td>
+<td>₹4,00,000 - $5,00,000</td>
+<td>₹5,00,000+</td>
 </tr>
 
 <tr>
 <td>Decor</td>
-<td>$500+</td>
-<td>$10k+</td>
-<td>$30k+</td>
+<td>₹50,000+</td>
+<td>₹1,00,000+</td>
+<td>₹3,00,000+</td>
 </tr>
 
 <tr>
 <td>Entertainment</td>
-<td>$300+</td>
-<td>$5k+</td>
-<td>$20k+</td>
+<td>₹30,000+</td>
+<td>₹50,000+</td>
+<td>₹70,000+</td>
 </tr>
 
 </table>
