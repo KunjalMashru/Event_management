@@ -1,11 +1,9 @@
 <?php
-session_start();
+ob_start();
 include("../db.php");
 
-if(!isset($_SESSION['admin'])){
-    header("Location: admin_login.php");
-    exit;
-}
+// Session check is handled by layout.php
+// Fetch all expertness content
 
 $all_content = [];
 $result = $conn->query("SELECT * FROM expertness_content ORDER BY display_order");
@@ -15,154 +13,248 @@ while ($row = $result->fetch_assoc()) {
 
 $success = isset($_GET['success']) ? $_GET['success'] : '';
 $error = isset($_GET['error']) ? $_GET['error'] : '';
+
+include("layout.php");
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-<title>Edit Expertness Page - Admin Panel</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<div class="page-header">
+    <h1><i class="fas fa-trophy"></i> Edit Expertness Page</h1>
+    <p>Manage expertness gallery items and images</p>
+</div>
+
+<?php if ($success == 'added' || $success == 'updated' || $success == 'deleted'): ?>
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i> <?php 
+        if ($success == 'added') echo "Item added successfully!";
+        elseif ($success == 'updated') echo "Item updated successfully!";
+        elseif ($success == 'deleted') echo "Item deleted successfully!";
+        ?>
+    </div>
+<?php elseif ($error): ?>
+    <div class="alert alert-error">
+        <i class="fas fa-exclamation-circle"></i> <?php 
+        if ($error == 'add_failed') echo "Failed to add item.";
+        elseif ($error == 'update_failed') echo "Failed to update item.";
+        elseif ($error == 'delete_failed') echo "Failed to delete item.";
+        ?>
+    </div>
+<?php endif; ?>
+
+<!-- Quick Stats -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    <?php
+    $total_items = $conn->query("SELECT COUNT(*) as total FROM expertness_content WHERE title LIKE 'expert_%'")->fetch_assoc()['total'];
+    $total_images = $conn->query("SELECT COUNT(*) as total FROM expertness_content WHERE image_path IS NOT NULL AND image_path != ''")->fetch_assoc()['total'];
+    ?>
+    <div class="stat-card" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+        <i class="fas fa-trophy stat-icon"></i>
+        <h3>Total Items</h3>
+        <p class="stat-value"><?php echo $total_items; ?></p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+        <i class="fas fa-image stat-icon"></i>
+        <h3>Images</h3>
+        <p class="stat-value"><?php echo $total_images; ?></p>
+    </div>
+</div>
+
+<!-- PAGE TITLE SECTION -->
+<div class="section-box">
+    <h2 class="section-title"><i class="fas fa-heading"></i> Page Title</h2>
+    <div class="image-grid">
+        <?php 
+        $title_items = array_filter($all_content, function($item) {
+            return $item['title'] == 'page_title';
+        });
+        foreach ($title_items as $item): 
+        ?>
+            <div class="image-card">
+                <div class="image-box">
+                    <div class="text-content">
+                        <strong>Page Title</strong>
+                        <p><?php echo htmlspecialchars($item['content']); ?></p>
+                    </div>
+                </div>
+                <div class="image-info">
+                    <span class="type-badge">Header</span>
+                </div>
+                <div class="image-actions">
+                    <button class="btn btn-edit btn-sm" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>
+
+<!-- GALLERY ITEMS -->
+<div class="section-box">
+    <h2 class="section-title"><i class="fas fa-images"></i> Gallery Items</h2>
+    <div class="image-grid">
+        <?php 
+        $gallery_items = array_filter($all_content, function($item) {
+            return strpos($item['title'], 'expert_') !== false;
+        });
+        
+        if (count($gallery_items) > 0):
+            foreach ($gallery_items as $item): 
+        ?>
+                <div class="image-card">
+                    <div class="image-box">
+                        <?php if (!empty($item['image_path'])): ?>
+                            <img src="../<?php echo htmlspecialchars($item['image_path']); ?>" alt="<?php echo htmlspecialchars($item['content']); ?>">
+                        <?php else: ?>
+                            <div class="text-content">
+                                <strong><?php echo htmlspecialchars($item['content']); ?></strong>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="image-info">
+                        <strong style="display: block; margin-bottom: 5px; color: #333; font-size: 14px;"><?php echo htmlspecialchars($item['content']); ?></strong>
+                        <span class="order-badge">Order: <?php echo $item['display_order']; ?></span>
+                    </div>
+                    <div class="image-actions">
+                        <button class="btn btn-edit btn-sm" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <form method="POST" action="delete_expertness.php" onsubmit="return confirmDelete();">
+                            <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
+                            <button type="submit" class="btn btn-delete btn-sm">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p class="no-content">No gallery items found. Click "Add Gallery Item" to add your first item.</p>
+        <?php endif; ?>
+    </div>
+    <button class="btn btn-add" onclick="openAddModal()">
+        <i class="fas fa-plus"></i> Add Gallery Item
+    </button>
+</div>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    display: flex;
-    height: 100vh;
-    background: linear-gradient(rgba(10,31,68,0.9), rgba(10,31,68,0.9)),
-                url('https://images.unsplash.com/photo-1492724441997-5dc865305da7') no-repeat center/cover;
-}
-
-.sidebar {
-    width: 250px;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(12px);
-    padding: 20px;
-    color: white;
-}
-
-.sidebar h2 { margin-bottom: 30px; }
-
-.sidebar a {
-    display: block;
-    color: white;
-    text-decoration: none;
-    padding: 10px;
-    border-radius: 8px;
-    margin-bottom: 10px;
-    transition: 0.3s;
-}
-
-.sidebar a:hover {
-    background: rgba(255,255,255,0.2);
-}
-
-.main {
-    flex: 1;
-    padding: 40px;
-    overflow: auto;
-}
-
-.header-bar {
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(15px);
-    padding: 20px 30px;
-    border-radius: 15px;
-    color: white;
-    margin-bottom: 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.message {
-    padding: 15px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    font-weight: 500;
-}
-
-.message.success { background: rgba(40, 167, 69, 0.9); color: white; }
-.message.error { background: rgba(220, 53, 69, 0.9); color: white; }
-
-.section-box {
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(15px);
-    padding: 30px;
-    border-radius: 15px;
-    color: white;
-    margin-bottom: 30px;
-}
-
-.section-title {
-    font-size: 24px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid rgba(255,255,255,0.3);
-    padding-bottom: 10px;
-}
-
-.gallery-grid {
+/* Image Grid Layout for Expertness */
+.image-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
+    margin: 20px 0;
 }
 
-.content-item {
-    background: rgba(255,255,255,0.1);
-    padding: 15px;
-    border-radius: 10px;
+.image-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
 }
 
-.content-preview {
-    margin-bottom: 15px;
+.image-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
 }
 
-.content-preview img {
+.image-box {
     width: 100%;
     height: 200px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 10px;
-}
-
-.content-actions {
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     display: flex;
-    gap: 10px;
+    align-items: center;
     justify-content: center;
 }
 
-.btn {
-    padding: 8px 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: 0.3s;
-    text-decoration: none;
-    display: inline-block;
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
 }
 
-.btn-edit { background: #ffc107; color: #000; }
-.btn-edit:hover { background: #e0a800; }
+.image-card:hover .image-box img {
+    transform: scale(1.05);
+}
 
-.btn-delete { background: #dc3545; color: white; }
-.btn-delete:hover { background: #c82333; }
-
-.btn-add {
-    background: #28a745;
+.text-content {
+    padding: 20px;
+    text-align: center;
     color: white;
-    padding: 10px 20px;
-    font-size: 16px;
 }
 
-.btn-add:hover { background: #218838; }
+.text-content strong {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
 
+.text-content p {
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.image-info {
+    padding: 15px 12px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 90px;
+}
+
+.order-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.image-actions {
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+    flex: 1;
+}
+
+.no-content {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-style: italic;
+    grid-column: 1 / -1;
+}
+
+/* Modal Styles */
 .modal {
     display: none;
     position: fixed;
@@ -194,7 +286,9 @@ body {
     cursor: pointer;
 }
 
-.close:hover { color: #f1f1f1; }
+.close:hover {
+    color: #f1f1f1;
+}
 
 .form-group {
     margin-bottom: 20px;
@@ -216,6 +310,11 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
 .image-preview {
     margin-top: 10px;
     max-width: 300px;
@@ -226,108 +325,6 @@ body {
     border-radius: 8px;
 }
 </style>
-</head>
-
-<body>
-
-<div class="sidebar">
-    <h2>Admin Panel</h2>
-    <a href="dashboard.php">Dashboard</a>
-    <a href="admin_panel.php">Bookings</a>
-    <a href="home.php">Edit Home</a>
-    <a href="edit_services.php">Edit Services</a>
-    <a href="edit_expertness.php">Edit Expertness</a>
-    <a href="edit_pricing.php">Edit Pricing</a>
-    <a href="edit_form.php">Edit Form</a>
-    <a href="../logout.php">Logout</a>
-</div>
-
-<div class="main">
-    <div class="header-bar">
-        <h1><i class="fas fa-trophy"></i> Expertness Page Manager</h1>
-        <button class="btn btn-add" onclick="openAddModal()">
-            <i class="fas fa-plus"></i> Add Gallery Item
-        </button>
-    </div>
-
-    <?php if ($success): ?>
-        <div class="message success">
-            <?php 
-            if ($success == 'added') echo "Item added successfully!";
-            elseif ($success == 'updated') echo "Item updated successfully!";
-            elseif ($success == 'deleted') echo "Item deleted successfully!";
-            ?>
-        </div>
-    <?php endif; ?>
-
-    <?php if ($error): ?>
-        <div class="message error">
-            <?php 
-            if ($error == 'add_failed') echo "Failed to add item.";
-            elseif ($error == 'update_failed') echo "Failed to update item.";
-            elseif ($error == 'delete_failed') echo "Failed to delete item.";
-            ?>
-        </div>
-    <?php endif; ?>
-
-    <!-- PAGE TITLE -->
-    <div class="section-box">
-        <h2 class="section-title"><i class="fas fa-heading"></i> Page Title</h2>
-        <?php 
-        $title_items = array_filter($all_content, function($item) {
-            return $item['title'] == 'page_title';
-        });
-        foreach ($title_items as $item): 
-        ?>
-            <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
-                <strong><?php echo htmlspecialchars($item['title']); ?></strong>
-                <p><?php echo htmlspecialchars($item['content']); ?></p>
-                <button class="btn btn-edit" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)" style="margin-top: 10px;">
-                    <i class="fas fa-edit"></i> Edit
-                </button>
-            </div>
-        <?php endforeach; ?>
-    </div>
-
-    <!-- GALLERY ITEMS -->
-    <div class="section-box">
-        <h2 class="section-title"><i class="fas fa-images"></i> Gallery Items</h2>
-        <div class="gallery-grid">
-            <?php 
-            $gallery_items = array_filter($all_content, function($item) {
-                return strpos($item['title'], 'expert_') !== false;
-            });
-            
-            if (count($gallery_items) > 0):
-                foreach ($gallery_items as $item): 
-            ?>
-                    <div class="content-item">
-                        <div class="content-preview">
-                            <?php if (!empty($item['image_path'])): ?>
-                                <img src="../<?php echo htmlspecialchars($item['image_path']); ?>" alt="<?php echo htmlspecialchars($item['content']); ?>">
-                            <?php endif; ?>
-                            <p><strong><?php echo htmlspecialchars($item['content']); ?></strong></p>
-                            <p>Order: <?php echo $item['display_order']; ?></p>
-                        </div>
-                        <div class="content-actions">
-                            <button class="btn btn-edit" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)">
-                                <i class="fas fa-edit"></i> Edit
-                            </button>
-                            <form method="POST" action="delete_expertness.php" style="display:inline;" onsubmit="return confirmDelete();">
-                                <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
-                                <button type="submit" class="btn btn-delete">
-                                    <i class="fas fa-trash"></i> Delete
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No gallery items found. Click "Add Gallery Item" to add your first item.</p>
-            <?php endif; ?>
-        </div>
-    </div>
-</div>
 
 <!-- ADD/EDIT MODAL -->
 <div id="contentModal" class="modal">
