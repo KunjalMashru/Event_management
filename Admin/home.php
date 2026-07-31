@@ -1,12 +1,8 @@
 <?php
-session_start();
+ob_start();
 include("../db.php");
 
-if(!isset($_SESSION['admin'])){
-    header("Location: admin_login.php");
-    exit;
-}
-
+// Session check is handled by layout.php
 // Fetch all home content organized by section
 $all_content = [];
 $result = $conn->query("SELECT * FROM home_content ORDER BY section, display_order");
@@ -21,177 +17,393 @@ while ($row = $result->fetch_assoc()) {
 // Get success/error messages
 $success = isset($_GET['success']) ? $_GET['success'] : '';
 $error = isset($_GET['error']) ? $_GET['error'] : '';
+
+include("layout.php");
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-<title>Edit Home Page - Admin Panel</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<div class="page-header">
+    <h1><i class="fas fa-home"></i> Edit Home Page</h1>
+    <p>Manage home page content, images, and sections</p>
+</div>
+
+<?php if ($success == 'updated'): ?>
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i> Content updated successfully!
+    </div>
+<?php elseif ($error): ?>
+    <div class="alert alert-error">
+        <i class="fas fa-exclamation-circle"></i> Error updating content. Please try again.
+    </div>
+<?php endif; ?>
+
+<!-- Quick Stats -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    <?php
+    $total_items = $conn->query("SELECT COUNT(*) as total FROM home_content")->fetch_assoc()['total'];
+    $total_sections = $conn->query("SELECT COUNT(DISTINCT section) as total FROM home_content")->fetch_assoc()['total'];
+    $total_images = $conn->query("SELECT COUNT(*) as total FROM home_content WHERE content_type='image'")->fetch_assoc()['total'];
+    $total_text = $conn->query("SELECT COUNT(*) as total FROM home_content WHERE content_type='text'")->fetch_assoc()['total'];
+    ?>
+    <div class="stat-card" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+        <i class="fas fa-layer-group stat-icon"></i>
+        <h3>Total Content</h3>
+        <p class="stat-value"><?php echo $total_items; ?></p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+        <i class="fas fa-folder stat-icon"></i>
+        <h3>Sections</h3>
+        <p class="stat-value"><?php echo $total_sections; ?></p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+        <i class="fas fa-image stat-icon"></i>
+        <h3>Images</h3>
+        <p class="stat-value"><?php echo $total_images; ?></p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+        <i class="fas fa-font stat-icon"></i>
+        <h3>Text Items</h3>
+        <p class="stat-value"><?php echo $total_text; ?></p>
+    </div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+    <div class="section-box">
+        <h2 class="section-title"><i class="fas fa-heading"></i> Header Section</h2>
+        <div class="image-grid">
+            <?php if (isset($all_content['header'])): ?>
+                <?php foreach ($all_content['header'] as $item): ?>
+                    <div class="image-card">
+                        <div class="image-box">
+                            <?php if ($item['content_type'] === 'image'): ?>
+                                <img src="../<?php echo htmlspecialchars($item['image_path']); ?>" alt="Header Image">
+                            <?php else: ?>
+                                <div class="text-content">
+                                    <strong><?php echo htmlspecialchars($item['title']); ?></strong>
+                                    <p><?php echo htmlspecialchars($item['content']); ?></p>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                        <div class="image-info">
+                            <span class="type-badge"><?php echo ucfirst($item['content_type']); ?></span>
+                        </div>
+                        <div class="image-actions">
+                            <button class="btn btn-edit btn-sm" onclick='openEditModal(<?php echo json_encode($item); ?>)'>
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <form method="POST" action="delete_home.php" onsubmit="return confirmDelete();">
+                                <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
+                                <button type="submit" class="btn btn-delete btn-sm">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p class="no-content">No header content found.</p>
+            <?php endif; ?>
+        </div>
+        <button class="btn btn-add" onclick="openAddModal('header', 'image')">
+            <i class="fas fa-plus"></i> Add Header Content
+        </button>
+    </div>
+
+    <!-- SLIDESHOW SECTION -->
+    <div class="section-box">
+        <h2 class="section-title"><i class="fas fa-images"></i> Slideshow Images</h2>
+        <div class="image-grid">
+            <?php if (isset($all_content['slideshow'])): ?>
+                <?php foreach ($all_content['slideshow'] as $item): ?>
+                    <div class="image-card">
+                        <div class="image-box">
+                            <img src="../<?php echo htmlspecialchars($item['image_path']); ?>" alt="Slide">
+                        </div>
+                        <div class="image-info">
+                            <span class="order-badge">Order: <?php echo $item['display_order']; ?></span>
+                        </div>
+                        <div class="image-actions">
+                            <button class="btn btn-edit btn-sm" onclick='openEditModal(<?php echo json_encode($item); ?>)'>
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <form method="POST" action="delete_home.php" onsubmit="return confirmDelete();">
+                                <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
+                                <button type="submit" class="btn btn-delete btn-sm">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p class="no-content">No slideshow images found.</p>
+            <?php endif; ?>
+        </div>
+        <button class="btn btn-add" onclick="openAddModal('slideshow', 'image')">
+            <i class="fas fa-plus"></i> Add Slide Image
+        </button>
+    </div>
+
+    <!-- MOTTO SECTION -->
+    <div class="section-box">
+        <h2 class="section-title"><i class="fas fa-quote-left"></i> Motto Section</h2>
+        <?php if (isset($all_content['motto'])): ?>
+            <?php foreach ($all_content['motto'] as $item): ?>
+                <div class="content-item">
+                    <div class="content-preview">
+                        <strong><?php echo htmlspecialchars($item['title']); ?></strong>
+                        <p><?php echo htmlspecialchars($item['content']); ?></p>
+                    </div>
+                    <div class="content-actions">
+                        <button class="btn btn-edit" onclick='openEditModal(<?php echo json_encode($item); ?>)'>
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <form method="POST" action="delete_home.php" style="display:inline;" onsubmit="return confirmDelete();">
+                            <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
+                            <button type="submit" class="btn btn-delete">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No motto content found.</p>
+        <?php endif; ?>
+    </div>
+
+    <!-- GALLERY SECTION -->
+    <div class="section-box">
+        <h2 class="section-title"><i class="fas fa-th"></i> Gallery Images</h2>
+        <div class="gallery-grid">
+            <?php if (isset($all_content['gallery'])): ?>
+                <?php foreach ($all_content['gallery'] as $item): ?>
+                    <div class="gallery-item">
+                        <div class="gallery-image-box">
+                            <img src="../<?php echo htmlspecialchars($item['image_path']); ?>" alt="Gallery Image">
+                        </div>
+                        <div class="gallery-info">
+                            <span class="order-badge">Order: <?php echo $item['display_order']; ?></span>
+                        </div>
+                        <div class="gallery-actions">
+                            <button class="btn btn-edit btn-sm" onclick='openEditModal(<?php echo json_encode($item); ?>)'>
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <form method="POST" action="delete_home.php" onsubmit="return confirmDelete();">
+                                <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
+                                <button type="submit" class="btn btn-delete btn-sm">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p class="no-content">No gallery images found.</p>
+            <?php endif; ?>
+        </div>
+        <button class="btn btn-add" onclick="openAddModal('gallery', 'image')">
+            <i class="fas fa-plus"></i> Add Gallery Image
+        </button>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <div class="section-box">
+        <h2 class="section-title"><i class="fas fa-info-circle"></i> Footer Section</h2>
+        <?php if (isset($all_content['footer'])): ?>
+            <?php 
+            $contacts = array_filter($all_content['footer'], function($item) {
+                return strpos($item['title'], 'contact_') !== false;
+            });
+            $locations = array_filter($all_content['footer'], function($item) {
+                return strpos($item['title'], 'location_') !== false;
+            });
+            ?>
+            
+            <h3 style="margin: 20px 0 10px 0;">Contact Information</h3>
+            <?php foreach ($contacts as $item): ?>
+                <div class="content-item">
+                    <div class="content-preview">
+                        <strong><?php echo htmlspecialchars(str_replace('contact_', '', $item['title'])); ?></strong>
+                        <p><?php echo htmlspecialchars($item['content']); ?></p>
+                    </div>
+                    <div class="content-actions">
+                        <button class="btn btn-edit" onclick='openEditModal(<?php echo json_encode($item); ?>)'>
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <form method="POST" action="delete_home.php" style="display:inline;" onsubmit="return confirmDelete();">
+                            <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
+                            <button type="submit" class="btn btn-delete">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+
+            <h3 style="margin: 20px 0 10px 0;">Locations</h3>
+            <?php foreach ($locations as $item): ?>
+                <div class="content-item">
+                    <div class="content-preview">
+                        <p><?php echo htmlspecialchars($item['content']); ?></p>
+                    </div>
+                    <div class="content-actions">
+                        <button class="btn btn-edit" onclick='openEditModal(<?php echo json_encode($item); ?>)'>
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <form method="POST" action="delete_home.php" style="display:inline;" onsubmit="return confirmDelete();">
+                            <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
+                            <button type="submit" class="btn btn-delete">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No footer content found.</p>
+        <?php endif; ?>
+    </div>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+/* Image Grid Layout (Header, Slideshow, Gallery) */
+.image-grid,
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
 }
 
-body {
+.image-card,
+.gallery-item {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
     display: flex;
-    height: 100vh;
-    background: linear-gradient(rgba(10,31,68,0.9), rgba(10,31,68,0.9)),
-                url('https://images.unsplash.com/photo-1492724441997-5dc865305da7') no-repeat center/cover;
+    flex-direction: column;
 }
 
-/* SIDEBAR */
-.sidebar {
-    width: 250px;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(12px);
+.image-card:hover,
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.image-box,
+.gallery-image-box {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-box img,
+.gallery-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.image-card:hover .image-box img,
+.gallery-item:hover .gallery-image-box img {
+    transform: scale(1.05);
+}
+
+.text-content {
     padding: 20px;
-    color: white;
+    text-align: center;
 }
 
-.sidebar h2 {
-    margin-bottom: 30px;
-}
-
-.sidebar a {
+.text-content strong {
     display: block;
-    color: white;
-    text-decoration: none;
-    padding: 10px;
-    border-radius: 8px;
     margin-bottom: 10px;
-    transition: 0.3s;
-}
-
-.sidebar a:hover {
-    background: rgba(255,255,255,0.2);
-}
-
-/* MAIN CONTENT */
-.main {
-    flex: 1;
-    padding: 40px;
-    overflow: auto;
-}
-
-.header-bar {
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(15px);
-    padding: 20px 30px;
-    border-radius: 15px;
-    color: white;
-    margin-bottom: 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.message {
-    padding: 15px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    font-weight: 500;
-}
-
-.message.success {
-    background: rgba(40, 167, 69, 0.9);
-    color: white;
-}
-
-.message.error {
-    background: rgba(220, 53, 69, 0.9);
-    color: white;
-}
-
-.section-box {
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(15px);
-    padding: 30px;
-    border-radius: 15px;
-    color: white;
-    margin-bottom: 30px;
-}
-
-.section-title {
-    font-size: 24px;
-    margin-bottom: 20px;
-    border-bottom: 2px solid rgba(255,255,255,0.3);
-    padding-bottom: 10px;
-}
-
-.content-item {
-    background: rgba(255,255,255,0.1);
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.content-preview {
-    flex: 1;
-}
-
-.content-preview img {
-    max-width: 200px;
-    max-height: 150px;
-    border-radius: 8px;
-    margin: 10px 0;
-}
-
-.content-actions {
-    display: flex;
-    gap: 10px;
-}
-
-.btn {
-    padding: 8px 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: 0.3s;
-    text-decoration: none;
-    display: inline-block;
-}
-
-.btn-edit {
-    background: #ffc107;
-    color: #000;
-}
-
-.btn-edit:hover {
-    background: #e0a800;
-}
-
-.btn-delete {
-    background: #dc3545;
-    color: white;
-}
-
-.btn-delete:hover {
-    background: #c82333;
-}
-
-.btn-add {
-    background: #28a745;
-    color: white;
-    padding: 10px 20px;
+    color: #667eea;
     font-size: 16px;
-    margin-top: 15px;
 }
 
-.btn-add:hover {
-    background: #218838;
+.text-content p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-/* MODAL */
+.image-info,
+.gallery-info {
+    padding: 12px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.order-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.image-actions,
+.gallery-actions {
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    background: white;
+    border-top: 1px solid #e0e0e0;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+    flex: 1;
+}
+
+.no-content {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-style: italic;
+}
+
+/* Existing styles */
+.image-preview {
+    margin-top: 10px;
+    max-width: 300px;
+}
+
+.image-preview img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Modal Styles */
 .modal {
     display: none;
     position: fixed;
@@ -201,6 +413,7 @@ body {
     width: 100%;
     height: 100%;
     background-color: rgba(0,0,0,0.7);
+    overflow-y: auto;
 }
 
 .modal-content {
@@ -213,6 +426,7 @@ body {
     color: white;
     max-height: 80vh;
     overflow-y: auto;
+    position: relative;
 }
 
 .close {
@@ -221,6 +435,9 @@ body {
     font-size: 28px;
     font-weight: bold;
     cursor: pointer;
+    position: absolute;
+    right: 20px;
+    top: 15px;
 }
 
 .close:hover {
@@ -251,244 +468,7 @@ body {
     min-height: 100px;
     resize: vertical;
 }
-
-.image-preview {
-    margin-top: 10px;
-    max-width: 300px;
-}
-
-.image-preview img {
-    width: 100%;
-    border-radius: 8px;
-}
 </style>
-</head>
-
-<body>
-
-<div class="sidebar">
-    <h2>Admin Panel</h2>
-    <a href="dashboard.php">Dashboard</a>
-    <a href="admin_panel.php">Bookings</a>
-    <a href="home.php">Edit Home</a>
-    <a href="edit_services.php">Edit Services</a>
-    <a href="edit_expertness.php">Edit Expertness</a>
-    <a href="edit_pricing.php">Edit Pricing</a>
-    <a href="edit_form.php">Edit Form</a>
-    <a href="../logout.php">Logout</a>
-</div>
-
-<div class="main">
-    <div class="header-bar">
-        <h1>Home Page Content Manager</h1>
-        <button class="btn btn-add" onclick="openAddModal()">
-            <i class="fas fa-plus"></i> Add Content
-        </button>
-    </div>
-
-    <?php if ($success): ?>
-        <div class="message success">
-            <?php 
-            if ($success == 'added') echo "Content added successfully!";
-            elseif ($success == 'updated') echo "Content updated successfully!";
-            elseif ($success == 'deleted') echo "Content deleted successfully!";
-            ?>
-        </div>
-    <?php endif; ?>
-
-    <?php if ($error): ?>
-        <div class="message error">
-            <?php 
-            if ($error == 'add_failed') echo "Failed to add content.";
-            elseif ($error == 'update_failed') echo "Failed to update content.";
-            elseif ($error == 'delete_failed') echo "Failed to delete content.";
-            elseif ($error == 'not_found') echo "Content not found.";
-            elseif ($error == 'invalid_request') echo "Invalid request.";
-            ?>
-        </div>
-    <?php endif; ?>
-
-    <!-- HEADER SECTION -->
-    <div class="section-box">
-        <h2 class="section-title"><i class="fas fa-heading"></i> Header Section</h2>
-        <?php if (isset($all_content['header'])): ?>
-            <?php foreach ($all_content['header'] as $item): ?>
-                <div class="content-item">
-                    <div class="content-preview">
-                        <strong><?php echo htmlspecialchars($item['title']); ?></strong>
-                        <?php if ($item['content_type'] === 'image'): ?>
-                            <br><img src="../<?php echo htmlspecialchars($item['image_path']); ?>" alt="Header Image">
-                        <?php else: ?>
-                            <p><?php echo htmlspecialchars($item['content']); ?></p>
-                        <?php endif; ?>
-                    </div>
-                    <div class="content-actions">
-                        <button class="btn btn-edit" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)">
-                            <i class="fas fa-edit"></i> Edit
-                        </button>
-                        <form method="POST" action="delete_home.php" style="display:inline;" onsubmit="return confirmDelete();">
-                            <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
-                            <button type="submit" class="btn btn-delete">
-                                <i class="fas fa-trash"></i> Delete
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No header content found.</p>
-        <?php endif; ?>
-    </div>
-
-    <!-- SLIDESHOW SECTION -->
-    <div class="section-box">
-        <h2 class="section-title"><i class="fas fa-images"></i> Slideshow Images</h2>
-        <?php if (isset($all_content['slideshow'])): ?>
-            <?php foreach ($all_content['slideshow'] as $item): ?>
-                <div class="content-item">
-                    <div class="content-preview">
-                        <img src="../<?php echo htmlspecialchars($item['image_path']); ?>" alt="Slide">
-                        <p>Order: <?php echo $item['display_order']; ?></p>
-                    </div>
-                    <div class="content-actions">
-                        <button class="btn btn-edit" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)">
-                            <i class="fas fa-edit"></i> Edit
-                        </button>
-                        <form method="POST" action="delete_home.php" style="display:inline;" onsubmit="return confirmDelete();">
-                            <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
-                            <button type="submit" class="btn btn-delete">
-                                <i class="fas fa-trash"></i> Delete
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No slideshow images found.</p>
-        <?php endif; ?>
-        <button class="btn btn-add" onclick="openAddModal('slideshow', 'image')">
-            <i class="fas fa-plus"></i> Add Slide Image
-        </button>
-    </div>
-
-    <!-- MOTTO SECTION -->
-    <div class="section-box">
-        <h2 class="section-title"><i class="fas fa-quote-left"></i> Motto Section</h2>
-        <?php if (isset($all_content['motto'])): ?>
-            <?php foreach ($all_content['motto'] as $item): ?>
-                <div class="content-item">
-                    <div class="content-preview">
-                        <strong><?php echo htmlspecialchars($item['title']); ?></strong>
-                        <p><?php echo htmlspecialchars($item['content']); ?></p>
-                    </div>
-                    <div class="content-actions">
-                        <button class="btn btn-edit" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)">
-                            <i class="fas fa-edit"></i> Edit
-                        </button>
-                        <form method="POST" action="delete_home.php" style="display:inline;" onsubmit="return confirmDelete();">
-                            <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
-                            <button type="submit" class="btn btn-delete">
-                                <i class="fas fa-trash"></i> Delete
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No motto content found.</p>
-        <?php endif; ?>
-    </div>
-
-    <!-- GALLERY SECTION -->
-    <div class="section-box">
-        <h2 class="section-title"><i class="fas fa-th"></i> Gallery Images</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;">
-            <?php if (isset($all_content['gallery'])): ?>
-                <?php foreach ($all_content['gallery'] as $item): ?>
-                    <div class="content-item" style="flex-direction: column;">
-                        <div class="content-preview">
-                            <img src="../<?php echo htmlspecialchars($item['image_path']); ?>" alt="Gallery Image">
-                            <p>Order: <?php echo $item['display_order']; ?></p>
-                        </div>
-                        <div class="content-actions">
-                            <button class="btn btn-edit" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)">
-                                <i class="fas fa-edit"></i> Edit
-                            </button>
-                            <form method="POST" action="delete_home.php" style="display:inline;" onsubmit="return confirmDelete();">
-                                <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
-                                <button type="submit" class="btn btn-delete">
-                                    <i class="fas fa-trash"></i> Delete
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No gallery images found.</p>
-            <?php endif; ?>
-        </div>
-        <button class="btn btn-add" onclick="openAddModal('gallery', 'image')">
-            <i class="fas fa-plus"></i> Add Gallery Image
-        </button>
-    </div>
-
-    <!-- FOOTER SECTION -->
-    <div class="section-box">
-        <h2 class="section-title"><i class="fas fa-info-circle"></i> Footer Section</h2>
-        <?php if (isset($all_content['footer'])): ?>
-            <?php 
-            $contacts = array_filter($all_content['footer'], function($item) {
-                return strpos($item['title'], 'contact_') !== false;
-            });
-            $locations = array_filter($all_content['footer'], function($item) {
-                return strpos($item['title'], 'location_') !== false;
-            });
-            ?>
-            
-            <h3 style="margin: 20px 0 10px 0;">Contact Information</h3>
-            <?php foreach ($contacts as $item): ?>
-                <div class="content-item">
-                    <div class="content-preview">
-                        <strong><?php echo htmlspecialchars(str_replace('contact_', '', $item['title'])); ?></strong>
-                        <p><?php echo htmlspecialchars($item['content']); ?></p>
-                    </div>
-                    <div class="content-actions">
-                        <button class="btn btn-edit" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)">
-                            <i class="fas fa-edit"></i> Edit
-                        </button>
-                        <form method="POST" action="delete_home.php" style="display:inline;" onsubmit="return confirmDelete();">
-                            <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
-                            <button type="submit" class="btn btn-delete">
-                                <i class="fas fa-trash"></i> Delete
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-
-            <h3 style="margin: 20px 0 10px 0;">Locations</h3>
-            <?php foreach ($locations as $item): ?>
-                <div class="content-item">
-                    <div class="content-preview">
-                        <p><?php echo htmlspecialchars($item['content']); ?></p>
-                    </div>
-                    <div class="content-actions">
-                        <button class="btn btn-edit" onclick="openEditModal(<?php echo htmlspecialchars(json_encode($item)); ?>)">
-                            <i class="fas fa-edit"></i> Edit
-                        </button>
-                        <form method="POST" action="delete_home.php" style="display:inline;" onsubmit="return confirmDelete();">
-                            <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
-                            <button type="submit" class="btn btn-delete">
-                                <i class="fas fa-trash"></i> Delete
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        <?php else: ?>
-            <p>No footer content found.</p>
-        <?php endif; ?>
-    </div>
 
 <!-- ADD/EDIT MODAL -->
 <div id="contentModal" class="modal">
