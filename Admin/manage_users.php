@@ -7,10 +7,16 @@ if (!$table_check || $table_check->num_rows == 0) {
     $result = false;
     include("layout.php");
     ?>
+    <div class="page-header">
+        <h1><i class="fas fa-users"></i> Manage Clients</h1>
+        <p>View all registered clients and their booking history</p>
+    </div>
+    
     <div class="card">
-    <h2><i class="fas fa-users"></i> Manage Clients</h2>
-    <br>
-    <p style="color: white; text-align: center; font-size: 18px;">Bookings table does not exist. Please run database.php first.</p>
+        <p style="text-align: center; color: #999; padding: 60px 0;">
+            <i class="fas fa-database" style="font-size: 64px; display: block; margin-bottom: 20px; opacity: 0.3;"></i>
+            Bookings table does not exist. Please run database.php first.
+        </p>
     </div>
     </div>
     </body>
@@ -83,127 +89,72 @@ if (!$result) {
 include("layout.php"); 
 ?>
 
-<style>
-.client-card {
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(15px);
-    padding: 25px;
-    border-radius: 15px;
-    color: white;
-    margin-bottom: 20px;
-    border-left: 5px solid #f093fb;
-    transition: all 0.3s;
-}
-
-.client-card:hover {
-    transform: translateX(5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
-.client-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.client-info h3 {
-    margin: 0 0 5px 0;
-    font-size: 22px;
-}
-
-.client-info p {
-    margin: 5px 0;
-    opacity: 0.9;
-}
-
-.client-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
-    margin-top: 15px;
-}
-
-.stat-box {
-    background: rgba(255,255,255,0.1);
-    padding: 15px;
-    border-radius: 10px;
-    text-align: center;
-}
-
-.stat-box .stat-number {
-    font-size: 28px;
-    font-weight: bold;
-    color: #51cf66;
-}
-
-.stat-box .stat-label {
-    font-size: 12px;
-    opacity: 0.8;
-    margin-top: 5px;
-}
-
-.view-bookings-btn {
-    padding: 10px 20px;
-    background: #667eea;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: all 0.3s;
-    display: inline-block;
-}
-
-.view-bookings-btn:hover {
-    background: #5568d3;
-    transform: translateY(-2px);
-}
-</style>
+<div class="page-header">
+    <h1><i class="fas fa-users"></i> Manage Clients</h1>
+    <p>View all registered clients and their booking history</p>
+</div>
 
 <div class="card">
-<h2><i class="fas fa-users"></i> Manage Clients</h2>
-
-<br>
-
-<?php if ($result && $result->num_rows > 0): ?>
-    <?php while($client = $result->fetch_assoc()): ?>
-        <div class="client-card">
-            <div class="client-header">
-                <div class="client-info">
-                    <h3><i class="fas fa-user"></i> <?php echo htmlspecialchars($client['name']); ?></h3>
-                    <p><i class="fas fa-envelope"></i> <?php echo htmlspecialchars($client['email']); ?></p>
-                    <p><i class="fas fa-phone"></i> <?php echo htmlspecialchars($client['phone']); ?></p>
-                    <p><i class="fas fa-calendar"></i> Last Booking: <?php echo date('M d, Y', strtotime($client['last_booking'])); ?></p>
-                </div>
-                <a href="manage_bookings.php" class="view-bookings-btn">
-                    <i class="fas fa-list"></i> View Bookings
-                </a>
-            </div>
-
-            <div class="client-stats">
-                <div class="stat-box">
-                    <div class="stat-number"><?php echo $client['total_bookings']; ?></div>
-                    <div class="stat-label">Total Bookings</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number" style="color: #28a745;"><?php echo $client['confirmed_bookings']; ?></div>
-                    <div class="stat-label">Confirmed</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number" style="color: #ffc107;"><?php echo $client['total_bookings'] - $client['confirmed_bookings']; ?></div>
-                    <div class="stat-label">Pending/Rejected</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">₹<?php echo number_format($client['total_paid'], 0); ?></div>
-                    <div class="stat-label">Total Paid</div>
-                </div>
-            </div>
-        </div>
-    <?php endwhile; ?>
-<?php else: ?>
-    <p style="color: white; text-align: center; font-size: 18px;">No clients found.</p>
-<?php endif; ?>
-
+    <?php if ($result && $result->num_rows > 0): ?>
+        <table>
+            <thead>
+                <tr>
+                    <th>Client Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Total Bookings</th>
+                    <th>Confirmed</th>
+                    <th>Pending/Other</th>
+                    <th>Total Paid</th>
+                    <th>Last Booking</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php while($client = $result->fetch_assoc()): ?>
+                    <tr>
+                        <td>
+                            <strong style="display: flex; align-items: center; gap: 10px;">
+                                <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: 700;">
+                                    <?php echo strtoupper(substr($client['name'], 0, 1)); ?>
+                                </span>
+                                <?php echo htmlspecialchars($client['name']); ?>
+                            </strong>
+                        </td>
+                        <td><?php echo htmlspecialchars($client['email']); ?></td>
+                        <td><?php echo htmlspecialchars($client['phone']); ?></td>
+                        <td><strong><?php echo $client['total_bookings']; ?></strong></td>
+                        <td>
+                            <span class="badge badge-confirmed">
+                                <?php echo $client['confirmed_bookings']; ?>
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge badge-pending">
+                                <?php echo $client['total_bookings'] - $client['confirmed_bookings']; ?>
+                            </span>
+                        </td>
+                        <td>
+                            <strong style="color: #28a745;">
+                                ₹<?php echo number_format($client['total_paid'], 0); ?>
+                            </strong>
+                        </td>
+                        <td><?php echo date('M d, Y', strtotime($client['last_booking'])); ?></td>
+                        <td>
+                            <a href="manage_bookings.php" class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">
+                                <i class="fas fa-list"></i> View Bookings
+                            </a>
+                        </td>
+                    </tr>
+                <?php endwhile; ?>
+            </tbody>
+        </table>
+    <?php else: ?>
+        <p style="text-align: center; color: #999; padding: 60px 0;">
+            <i class="fas fa-users" style="font-size: 64px; display: block; margin-bottom: 20px; opacity: 0.3;"></i>
+            No clients found
+        </p>
+    <?php endif; ?>
 </div>
 
 </div>
